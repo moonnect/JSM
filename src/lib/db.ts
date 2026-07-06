@@ -4,6 +4,8 @@ import { getFirestore, doc, getDoc, setDoc } from "firebase/firestore";
 import { getDatabase, ref, get as rtdbGet, set as rtdbSet } from "firebase/database";
 import { PortfolioData } from "../types";
 import { INITIAL_DATA } from "../constants";
+// @ts-ignore
+import firebaseAppletConfig from "../../firebase-applet-config.json";
 
 // ---------------------------------------------------------
 // 데이터베이스 드라이버 정의 (Database Drivers)
@@ -38,7 +40,35 @@ const FIRESTORE_DOC_PATH = "portfolio/current_data"; // collection: portfolio, d
 // 1. 데이터베이스 설정 저장 및 로드
 // ---------------------------------------------------------
 export function getDbConfig(): DbConfig {
-  // 1. 환경 변수 확인 (우선순위 1)
+  // 1. localStorage 브라우저 내 저장된 설정 확인 (우선순위 1 - 사용자의 명시적 수동 설정 우선)
+  const savedConfig = localStorage.getItem(CONFIG_STORAGE_KEY);
+  if (savedConfig) {
+    try {
+      const parsed = JSON.parse(savedConfig) as DbConfig;
+      if (parsed && parsed.provider) return parsed;
+    } catch (err) {
+      console.error("Failed to parse db config from localStorage", err);
+    }
+  }
+
+  // 2. firebase-applet-config.json 자동 설정 (우선순위 2 - 클라우드 기본 연동 보장)
+  if (firebaseAppletConfig && firebaseAppletConfig.apiKey) {
+    return {
+      provider: "firebase",
+      firebase: {
+        apiKey: firebaseAppletConfig.apiKey,
+        authDomain: firebaseAppletConfig.authDomain || "",
+        projectId: firebaseAppletConfig.projectId || "",
+        storageBucket: firebaseAppletConfig.storageBucket || "",
+        messagingSenderId: firebaseAppletConfig.messagingSenderId || "",
+        appId: firebaseAppletConfig.appId || "",
+        databaseId: firebaseAppletConfig.firestoreDatabaseId || "",
+        firestoreDatabaseId: firebaseAppletConfig.firestoreDatabaseId || "ai-studio-e73a48ad-828a-4364-bc9e-1acf14319534"
+      }
+    };
+  }
+
+  // 3. 환경 변수 확인 (우선순위 3)
   const envProvider = import.meta.env.VITE_DB_PROVIDER as DbProvider;
   
   if (envProvider === "firebase" && import.meta.env.VITE_FIREBASE_API_KEY) {
@@ -67,18 +97,7 @@ export function getDbConfig(): DbConfig {
     };
   }
 
-  // 2. localStorage 브라우저 내 저장된 설정 확인 (우선순위 2)
-  const savedConfig = localStorage.getItem(CONFIG_STORAGE_KEY);
-  if (savedConfig) {
-    try {
-      const parsed = JSON.parse(savedConfig) as DbConfig;
-      if (parsed && parsed.provider) return parsed;
-    } catch (err) {
-      console.error("Failed to parse db config from localStorage", err);
-    }
-  }
-
-  // 3. 기본값: 로컬 브라우저 저장소 사용
+  // 4. 기본값: 로컬 브라우저 저장소 사용
   return { provider: "local" };
 }
 

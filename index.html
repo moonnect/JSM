@@ -5,9 +5,651 @@
     <link rel="icon" type="image/svg+xml" href="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?q=80&w=200" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>전승문 포트폴리오 | Cinematographer</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS v4 CDN -->
+    <script src="https://unpkg.com/@tailwindcss/browser@4"></script>
+    
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+      /* Global Custom Styles & Overrides */
+      html {
+        scroll-behavior: smooth;
+        background-color: #08070b;
+      }
+      body {
+        font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      }
+      .font-space {
+        font-family: 'Space Grotesk', sans-serif;
+      }
+      .font-mono {
+        font-family: 'JetBrains Mono', monospace;
+      }
+      
+      /* Liquid Glass Effects */
+      .liquid-glass {
+        backdrop-filter: blur(32px) saturate(180%);
+        -webkit-backdrop-filter: blur(32px) saturate(180%);
+        background-color: rgba(255, 255, 255, 0.03);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.4);
+      }
+      .liquid-glass-modal {
+        backdrop-filter: blur(40px) saturate(200%);
+        -webkit-backdrop-filter: blur(40px) saturate(200%);
+        background-color: rgba(8, 7, 11, 0.85);
+        border: 1px solid rgba(255, 255, 255, 0.05);
+      }
+
+      /* Animated Glowing Background Mesh */
+      @keyframes float-light-1 {
+        0%, 100% { transform: translate(0, 0) scale(1); }
+        50% { transform: translate(60px, 40px) scale(1.25); }
+      }
+      @keyframes float-light-2 {
+        0%, 100% { transform: translate(0, 0) scale(1); }
+        50% { transform: translate(-50px, -30px) scale(1.3); }
+      }
+      .glow-light-1 {
+        animation: float-light-1 20s infinite ease-in-out;
+      }
+      .glow-light-2 {
+        animation: float-light-2 25s infinite ease-in-out;
+      }
+
+      /* Scrollbar stylings */
+      ::-webkit-scrollbar {
+        width: 8px;
+        height: 8px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #08070b;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: rgba(139, 92, 246, 0.2);
+        border-radius: 99px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: rgba(139, 92, 246, 0.5);
+      }
+
+      /* Fix list indentation on Experience/Tech timelines */
+      #experiences-container p {
+        text-align: left !important;
+        text-indent: 0 !important;
+        margin-left: 0 !important;
+        padding-left: 0 !important;
+        white-space: pre-wrap !important;
+      }
+    </style>
   </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
+  <body class="text-slate-200 antialiased overflow-x-hidden relative min-h-screen">
+
+    <!-- Glowing Background Mesh -->
+    <div class="fixed inset-0 z-0 pointer-events-none">
+      <div class="absolute inset-0 bg-[#08070b]"></div>
+      <div class="absolute -top-[20%] -left-[10%] w-[70%] h-[70%] bg-violet-950/20 blur-[150px] rounded-full glow-light-1"></div>
+      <div class="absolute -bottom-[20%] -right-[10%] w-[80%] h-[80%] bg-purple-900/10 blur-[150px] rounded-full glow-light-2"></div>
+      <!-- Subtle Dark Texture Overlay -->
+      <div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/dark-matter.png')] opacity-[0.03] mix-blend-overlay"></div>
+    </div>
+
+    <!-- Admin Top Bar Live Mode (Hidden by default) -->
+    <div id="admin-top-bar" class="hidden fixed top-0 left-0 right-0 h-14 bg-slate-950/95 border-b border-violet-500/20 backdrop-blur-3xl px-6 md:px-12 py-3 items-center justify-between text-xs font-bold gap-4 shadow-2xl z-[100]">
+      <div class="flex items-center gap-2">
+        <span id="db-status-indicator" class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse border border-emerald-400"></span>
+        <span id="db-status-text" class="text-emerald-400 font-extrabold uppercase tracking-widest text-[10px]">ADMIN LIVE PREVIEW & EDIT ACTIVE</span>
+      </div>
+      <div class="flex items-center gap-3 flex-wrap">
+        <button id="export-html-btn" class="bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold h-9 text-[10px] uppercase tracking-widest px-5 rounded-xl border border-emerald-500/30 transition-all shadow-md cursor-pointer flex items-center gap-2">
+          <i data-lucide="download" class="w-3.5 h-3.5"></i> 최종 저장 및 배포용 HTML 다운로드
+        </button>
+        <button id="open-cms-dashboard-btn" class="bg-violet-600 hover:bg-violet-500 text-white font-extrabold h-9 text-[10px] uppercase tracking-widest px-5 rounded-xl border border-violet-500/30 transition-all shadow-md cursor-pointer flex items-center gap-2">
+          <i data-lucide="database" class="w-3.5 h-3.5"></i> DB 백업/복원
+        </button>
+        <button id="logout-btn" class="liquid-glass hover:bg-white/10 text-white font-extrabold h-9 text-[10px] uppercase tracking-widest px-4 rounded-xl border border-white/10 transition-all cursor-pointer flex items-center gap-2">
+          <i data-lucide="log-out" class="w-3.5 h-3.5"></i> 로그아웃 (Logout)
+        </button>
+      </div>
+    </div>
+
+    <!-- Sticky Navigation Header -->
+    <nav class="fixed top-0 left-0 right-0 z-50 transition-all duration-500 px-6 md:px-[10%] py-6 flex items-center justify-between bg-transparent">
+      <div class="flex-1 flex items-center gap-3">
+        <div class="w-9 h-9 liquid-glass flex items-center justify-center font-bold text-white text-[11px] rounded-lg tracking-tighter">JM</div>
+        <span class="text-lg font-black tracking-tight text-white hidden lg:block whitespace-nowrap">전승문 포트폴리오</span>
+        <span class="text-lg font-black tracking-tight text-white lg:hidden sm:block block" data-field="aboutName">전승문</span>
+      </div>
+
+      <div class="flex items-center gap-6 md:gap-10 text-[10px] md:text-xs font-black tracking-widest text-slate-400">
+        <a href="#about" class="hover:text-violet-500 transition-colors px-2 py-1 uppercase">About</a>
+        <a href="#works" class="hover:text-violet-500 transition-colors px-2 py-1 uppercase">Works</a>
+        <a href="#contact" class="hover:text-violet-500 transition-colors px-2 py-1 uppercase">Contact</a>
+      </div>
+
+      <div class="flex-1 flex justify-end items-center">
+        <button id="open-login-btn" class="text-slate-600 hover:text-white transition-colors ml-4 cursor-pointer" title="관리자 로그인">
+          <i data-lucide="lock" class="w-3.5 h-3.5 md:w-4 md:h-4"></i>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative min-h-screen flex flex-col pt-32 pb-20 px-6 md:px-[10%] overflow-hidden z-10">
+      <div class="absolute inset-0 z-0">
+        <div class="absolute inset-0 bg-[#050507]"></div>
+        <img id="hero-bg-img" class="w-full h-full object-cover opacity-40 shadow-2xl transition-all duration-1000" src="" alt="Hero Cinematic">
+        <!-- Cinematic Liquid Overlays -->
+        <div class="absolute inset-0 bg-gradient-to-r from-[#050507] via-violet-950/20 to-transparent md:block hidden"></div>
+        <div class="absolute inset-0 bg-gradient-to-t from-[#050507] via-transparent to-transparent"></div>
+      </div>
+
+      <div class="relative z-10 flex-1 flex flex-col justify-center max-w-4xl">
+        <div class="mb-6 inline-block w-fit">
+          <span data-field="heroTagline" class="text-violet-500 text-xs md:text-sm font-black tracking-[0.3em] block uppercase">Visual Storyteller</span>
+        </div>
+        
+        <div class="mb-8 w-full">
+          <h1 data-field="heroHeadline" class="text-5xl md:text-8xl font-black text-white leading-[1.1] tracking-tighter block whitespace-pre-line">3초 안에 시선을<br>붙잡는 촬영</h1>
+        </div>
+
+        <div class="mb-12 w-full">
+          <p data-field="heroParagraph" class="text-slate-400 leading-relaxed text-lg md:text-2xl max-w-2xl font-bold block whitespace-pre-line">장면의 몰입도를 설계하는 영상 촬영자</p>
+        </div>
+
+        <div class="flex flex-wrap gap-6 pt-4">
+          <div class="relative group">
+            <button onclick="document.getElementById('works').scrollIntoView({ behavior: 'smooth' })" class="liquid-glass hover:bg-white/10 text-white font-black tracking-[0.2em] text-xs md:text-sm px-10 md:px-14 py-5 h-auto rounded-2xl transition-all shadow-xl border border-white/20 cursor-pointer overflow-hidden">
+              <span data-field="heroBtnWorks">View Works</span>
+            </button>
+          </div>
+          <div class="relative group">
+            <button onclick="document.getElementById('about').scrollIntoView({ behavior: 'smooth' })" class="liquid-glass bg-white/5 hover:bg-white/10 text-white/80 hover:text-white font-black tracking-[0.2em] text-xs md:text-sm px-10 md:px-14 py-5 h-auto rounded-2xl border border-white/10 transition-all cursor-pointer overflow-hidden">
+              <span data-field="heroBtnMore">Discover More</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-40 px-6 md:px-[10%] relative z-10 bg-[#050507]">
+      <div class="absolute inset-0 bg-gradient-to-tr from-violet-950/10 via-transparent to-transparent opacity-50"></div>
+      <div class="max-w-7xl mx-auto">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-20">
+          
+          <!-- Left Column: Biography -->
+          <div class="space-y-16">
+            <div class="relative pb-10 border-b border-white/5">
+              <h2 data-field="aboutName" class="text-5xl md:text-7xl font-black text-white tracking-tighter mb-4 block">전승문</h2>
+              <div class="mt-4 flex items-center">
+                <div class="w-8 h-[2px] bg-violet-500 mr-4 flex-shrink-0"></div>
+                <div class="flex-1">
+                  <p data-field="aboutRole" class="text-violet-500 text-sm md:text-base font-black tracking-[0.5em] uppercase">JEON SEUNG MOON</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="space-y-8">
+              <div class="flex items-center gap-4">
+                <span class="text-violet-500 text-xs font-black tracking-[0.3em] uppercase">Vision</span>
+                <div class="h-[1px] flex-1 bg-white/5"></div>
+              </div>
+              <p data-field="aboutHeadline" class="text-3xl md:text-5xl font-black text-white leading-tight tracking-tighter block whitespace-pre-line">프레임이 완성되어 가는 과정을 즐기는 사람</p>
+              <p data-field="aboutDescription" class="text-zinc-400 text-base md:text-lg leading-relaxed font-bold border-l-2 border-violet-500/30 pl-6 block whitespace-pre-line"></p>
+            </div>
+
+            <!-- Core Goal Card -->
+            <div class="p-10 rounded-[2rem] bg-white/5 border border-white/10 relative group">
+              <div class="flex items-center gap-4 mb-6">
+                 <div class="w-10 h-10 rounded-xl bg-violet-600/10 border border-violet-500/20 flex items-center justify-center">
+                    <i data-lucide="activity" class="w-5 h-5 text-violet-400"></i>
+                 </div>
+                 <span class="text-violet-500 text-xs font-black tracking-[0.3em] uppercase">Core Goal</span>
+              </div>
+              <p data-field="aboutGoal" class="text-white text-base md:text-lg font-bold leading-relaxed whitespace-pre-line"></p>
+            </div>
+          </div>
+
+          <!-- Right Column: Career Experience Timelines -->
+          <div class="space-y-12">
+            <div class="flex items-center justify-between mb-8 gap-4">
+              <div class="flex items-center gap-4 flex-1">
+                <h5 data-field="experienceHeader" class="text-2xl md:text-3xl font-black text-white tracking-tighter">Experience Journey</h5>
+                <div class="h-[1px] flex-1 bg-white/5"></div>
+              </div>
+              <!-- Floating experiences creation button in Admin mode -->
+              <button id="add-exp-action-btn" class="hidden px-4 py-2 bg-violet-600 hover:bg-violet-500 text-white rounded-xl font-bold text-xs transition-all shadow-md cursor-pointer flex items-center gap-1.5 border border-violet-500/30 active:scale-95">
+                <i data-lucide="plus" class="w-3.5 h-3.5"></i> 경력 추가
+              </button>
+            </div>
+
+            <div id="experiences-container" class="space-y-10 pl-2">
+              <!-- Experiences timeline items will be rendered dynamically here -->
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Works Gallery Section -->
+    <section id="works" class="py-40 px-6 md:px-[10%] relative overflow-hidden z-10">
+      <div class="absolute inset-0 bg-gradient-to-b from-transparent via-violet-950/10 to-transparent backdrop-blur-2xl"></div>
+      <div class="absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-violet-500/20 to-transparent"></div>
+      
+      <div class="max-w-7xl mx-auto relative z-10">
+        <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-24 gap-8">
+          <div>
+            <div class="flex items-center gap-4 mb-4">
+               <div class="w-12 h-[1px] bg-violet-500"></div>
+               <span class="text-violet-500 text-xs font-bold tracking-[0.3em] uppercase">Showcase</span>
+            </div>
+            <div class="w-full">
+              <h3 data-field="worksHeader" class="text-4xl md:text-6xl font-bold text-white tracking-tighter block">Activity History</h3>
+            </div>
+          </div>
+          
+          <!-- Add Work action button -->
+          <button id="add-item-action-btn" class="hidden px-6 py-3.5 bg-violet-600 hover:bg-violet-500 text-white rounded-2xl font-black text-xs md:text-sm tracking-wider uppercase transition-all shadow-xl border border-violet-500/30 cursor-pointer flex items-center gap-2 active:scale-95">
+            <i data-lucide="plus" class="w-4 h-4"></i> 새 영상/작품 추가 (Add New Work)
+          </button>
+        </div>
+
+        <!-- Sticky Categories Filters Navigation -->
+        <div id="category-nav" class="flex flex-wrap gap-3 mb-24 sticky top-6 md:top-24 z-20 py-4 bg-[#08070b]/40 backdrop-blur-md -mx-4 px-4 rounded-2xl border border-white/5 md:bg-transparent md:backdrop-blur-none md:static md:border-none md:px-0 md:mx-0">
+          <!-- Filter buttons will be loaded dynamically here -->
+        </div>
+
+        <!-- Group sections and grid collections containers -->
+        <div id="works-container" class="space-y-40">
+          <!-- Categories with items grids loaded dynamically here -->
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Contact & Footer Section -->
+    <section id="contact" class="py-40 px-6 md:px-[10%] relative z-10 bg-[#050507]">
+      <div class="absolute inset-0 bg-gradient-to-b from-transparent to-[#08070b]"></div>
+      <div class="max-w-4xl mx-auto text-center space-y-14 relative z-10">
+         <div class="space-y-4">
+           <span class="text-violet-500 text-xs font-black tracking-[0.3em] uppercase">Connection</span>
+           <h3 data-field="contactHeadline" class="text-3xl md:text-6xl font-black text-white leading-tight tracking-tighter whitespace-pre-line">다음 프레임의 과정을 함께하고 싶습니다.</h3>
+         </div>
+
+         <!-- Contact glass card -->
+         <div class="liquid-glass border-white/10 p-8 md:p-12 rounded-[2.5rem] grid grid-cols-1 md:grid-cols-2 gap-8 max-w-2xl mx-auto items-center">
+            <a href="mailto:hollegate@naver.com" class="group flex flex-col items-center gap-4 p-6 rounded-2xl hover:bg-white/5 transition-all">
+               <div class="w-12 h-12 rounded-xl bg-violet-600/10 border border-violet-500/20 flex items-center justify-center text-violet-400 group-hover:bg-violet-600 group-hover:text-white transition-all">
+                  <i data-lucide="mail" class="w-5 h-5"></i>
+               </div>
+               <span class="text-[10px] text-zinc-500 font-black tracking-widest uppercase">Email</span>
+               <span id="contact-email" data-field="contactEmail" class="text-white text-sm md:text-base font-bold select-all">hollegate@naver.com</span>
+            </a>
+
+            <a href="tel:010-6550-8891" class="group flex flex-col items-center gap-4 p-6 rounded-2xl hover:bg-white/5 transition-all">
+               <div class="w-12 h-12 rounded-xl bg-violet-600/10 border border-violet-500/20 flex items-center justify-center text-violet-400 group-hover:bg-violet-600 group-hover:text-white transition-all">
+                  <i data-lucide="phone" class="w-5 h-5"></i>
+               </div>
+               <span class="text-[10px] text-zinc-500 font-black tracking-widest uppercase">Phone</span>
+               <span id="contact-phone" data-field="contactPhone" class="text-white text-sm md:text-base font-bold select-all">010-6550-8891</span>
+            </a>
+         </div>
+
+         <div class="pt-20 border-t border-white/5 flex flex-col sm:flex-row justify-between items-center gap-4 text-[10px] text-zinc-600 font-mono tracking-widest uppercase">
+            <span data-field="footerCopyright">© 2026 JEON SEUNG MOON. ALL RIGHTS RESERVED.</span>
+            <span data-field="footerPortfolioText">CINEMATOGRAPHER PORTFOLIO</span>
+         </div>
+      </div>
+    </section>
+
+    <!-- Floating Back to Top Button -->
+    <button id="back-to-top-btn" class="fixed bottom-8 right-8 w-12 h-12 rounded-full bg-violet-600/20 hover:bg-violet-600 border border-violet-500/30 text-white flex items-center justify-center backdrop-blur-xl transition-all duration-500 opacity-0 pointer-events-none cursor-pointer z-40 active:scale-95 shadow-[0_10px_30px_rgba(139,92,246,0.3)]">
+      <i data-lucide="arrow-up" class="w-5 h-5"></i>
+    </button>
+
+
+    <!-- ==========================================
+         MODALS & OVERLAYS HTML SKELETONS
+         ========================================== -->
+
+    <!-- A. YouTube Video Player Overlay Modal -->
+    <div id="video-player-modal" class="hidden fixed inset-0 bg-black/95 z-[150] transition-opacity duration-300 opacity-0 items-center justify-center p-4">
+      <div class="absolute inset-0 bg-gradient-to-tr from-violet-950/20 to-transparent opacity-40"></div>
+      <button class="close-modal absolute top-6 right-6 text-zinc-500 hover:text-white transition-colors cursor-pointer z-50 p-2">
+        <i data-lucide="x" class="w-6 h-6"></i>
+      </button>
+      <div class="w-full max-w-5xl aspect-video rounded-3xl overflow-hidden border border-white/10 shadow-2xl relative bg-black z-10">
+         <iframe id="video-player-iframe" class="w-full h-full" src="" allow="autoplay; fullscreen" frameborder="0"></iframe>
+      </div>
+    </div>
+
+    <!-- B. SONY & Flovit Collection browser modal -->
+    <div id="collection-browser-modal" class="hidden fixed inset-0 bg-black/90 z-[120] transition-opacity duration-300 opacity-0 items-center justify-center p-4">
+       <button class="close-modal absolute top-6 right-6 text-zinc-500 hover:text-white transition-colors cursor-pointer z-50 p-2">
+         <i data-lucide="x" class="w-6 h-6"></i>
+       </button>
+       <div class="w-full max-w-7xl max-h-[85vh] overflow-y-auto liquid-glass-modal rounded-[2.5rem] p-8 md:p-12 space-y-10 z-10">
+          <div class="space-y-2 pb-6 border-b border-white/5">
+             <span class="text-violet-500 text-[10px] font-black tracking-widest uppercase block">Collection Showcase</span>
+             <h4 id="collection-browser-title" class="text-2xl md:text-4xl font-black text-white tracking-tight leading-none">Sony Series</h4>
+          </div>
+          <div id="collection-items-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+             <!-- Collection list items loaded here -->
+          </div>
+       </div>
+    </div>
+
+    <!-- C. BRAND PHOTO slider modal -->
+    <div id="photo-gallery-modal" class="hidden fixed inset-0 bg-black/95 z-[130] transition-opacity duration-300 opacity-0 items-center justify-center p-4">
+       <button class="close-modal absolute top-6 right-6 text-zinc-500 hover:text-white transition-colors cursor-pointer z-50 p-2">
+         <i data-lucide="x" class="w-6 h-6"></i>
+       </button>
+       <div class="w-full max-w-5xl liquid-glass-modal rounded-[2.5rem] p-6 md:p-8 space-y-6 z-10 flex flex-col md:flex-row gap-8 items-stretch max-h-[90vh] overflow-y-auto">
+          <!-- Left: Image Slider -->
+          <div class="flex-1 flex flex-col justify-between relative bg-black/50 rounded-2xl overflow-hidden border border-white/5 p-4 min-h-[350px] md:min-h-[500px]">
+             <!-- Main Display Image -->
+             <div id="photo-gallery-slider" class="flex-1 flex items-center justify-center overflow-hidden rounded-xl">
+                <img id="photo-gallery-main-img" class="max-w-full max-h-[400px] md:max-h-[450px] object-contain" src="" alt="Main Gallery Display">
+             </div>
+             
+             <!-- Navigation arrows -->
+             <button id="photo-gallery-prev" class="absolute left-4 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/50 border border-white/10 text-white flex items-center justify-center hover:bg-violet-600 hover:border-violet-500/40 cursor-pointer transition-all">
+                <i data-lucide="chevron-left" class="w-5 h-5"></i>
+             </button>
+             <button id="photo-gallery-next" class="absolute right-4 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/50 border border-white/10 text-white flex items-center justify-center hover:bg-violet-600 hover:border-violet-500/40 cursor-pointer transition-all">
+                <i data-lucide="chevron-right" class="w-5 h-5"></i>
+             </button>
+
+             <!-- Thumbnails strip -->
+             <div id="photo-gallery-thumbnails" class="flex gap-2.5 overflow-x-auto py-3 justify-center border-t border-white/5 mt-4">
+                <!-- thumbnails buttons dynamically appended -->
+             </div>
+          </div>
+
+          <!-- Right: Metadata & Admin actions -->
+          <div class="w-full md:w-80 flex flex-col justify-between space-y-6">
+             <div class="space-y-4">
+                <h5 id="photo-gallery-title" class="text-xl md:text-3xl font-black text-white leading-tight">Brand Photo</h5>
+                <div class="flex items-center gap-3">
+                   <div class="w-6 h-6 rounded-lg bg-violet-600/10 border border-violet-500/20 flex items-center justify-center text-violet-400">
+                      <i data-lucide="users" class="w-3 h-3"></i>
+                   </div>
+                   <span id="photo-gallery-role" class="text-zinc-300 text-xs font-semibold">Role & Task</span>
+                </div>
+                <p id="photo-gallery-desc" class="text-zinc-500 text-xs leading-relaxed whitespace-pre-wrap font-medium">Description text details...</p>
+             </div>
+
+             <!-- Photo Gallery Administrator controls (Hidden by default) -->
+             <div id="photo-gallery-admin-area" class="hidden">
+                <!-- Add or Delete gallery image actions -->
+             </div>
+          </div>
+       </div>
+    </div>
+
+    <!-- D. LIVE COMMERCE details Case Study overlay -->
+    <div id="commerce-case-modal" class="hidden fixed inset-0 bg-black/90 z-[120] transition-opacity duration-300 opacity-0 items-center justify-center p-4">
+       <button class="close-modal absolute top-6 right-6 text-zinc-500 hover:text-white transition-colors cursor-pointer z-50 p-2">
+         <i data-lucide="x" class="w-6 h-6"></i>
+       </button>
+       <div id="commerce-case-content" class="w-full max-w-4xl max-h-[85vh] overflow-y-auto liquid-glass-modal rounded-[2.5rem] p-8 md:p-12 z-10">
+          <!-- Rendered dynamically inside script.js -->
+       </div>
+    </div>
+
+    <!-- E. Admin Item Creation & Edition form modal -->
+    <div id="item-form-modal" class="hidden fixed inset-0 bg-black/90 z-[160] transition-opacity duration-300 opacity-0 items-center justify-center p-4">
+       <button class="close-modal absolute top-6 right-6 text-zinc-500 hover:text-white transition-colors cursor-pointer z-50 p-2">
+         <i data-lucide="x" class="w-6 h-6"></i>
+       </button>
+       <div class="w-full max-w-xl liquid-glass-modal rounded-[2rem] p-8 md:p-10 z-10 space-y-6 max-h-[90vh] overflow-y-auto">
+          <div class="space-y-1 pb-4 border-b border-white/5">
+             <h4 id="item-form-title" class="text-xl md:text-2xl font-black text-white tracking-tight">새 작품 등록 (Add Item)</h4>
+             <p class="text-zinc-500 text-xs font-semibold uppercase tracking-wider">CMS Content Entry</p>
+          </div>
+          
+          <input type="hidden" id="form-item-id">
+          
+          <div class="space-y-4 text-xs font-bold uppercase tracking-wider text-zinc-400">
+             <div class="space-y-2">
+                <label class="block">작품 제목 (Title) <span class="text-red-500">*</span></label>
+                <input type="text" id="form-item-title" class="w-full h-11 bg-white/5 border border-white/10 rounded-xl px-4 text-white text-sm focus:border-violet-500/80 focus:outline-none focus:ring-1 focus:ring-violet-500">
+             </div>
+
+             <div class="grid grid-cols-2 gap-4">
+                <div class="space-y-2">
+                   <label class="block">카테고리 (Category)</label>
+                   <select id="form-item-category" class="w-full h-11 bg-[#0f0e13] border border-white/10 rounded-xl px-4 text-white text-sm focus:border-violet-500/80 focus:outline-none focus:ring-1 focus:ring-violet-500 cursor-pointer">
+                      <option value="SONY">SONY</option>
+                      <option value="BRAND AD">BRAND AD</option>
+                      <option value="BRAND PHOTO">BRAND PHOTO</option>
+                      <option value="CONTENTS">CONTENTS</option>
+                      <option value="PUBLIC">PUBLIC</option>
+                      <option value="MEDICAL">MEDICAL</option>
+                      <option value="ART">ART</option>
+                      <option value="COMMERCE">COMMERCE</option>
+                   </select>
+                </div>
+                <div class="space-y-2">
+                   <label class="block">그룹/시리즈 (Group Series)</label>
+                   <input type="text" id="form-item-group" placeholder="예: Flovit" class="w-full h-11 bg-white/5 border border-white/10 rounded-xl px-4 text-white text-sm focus:border-violet-500/80 focus:outline-none focus:ring-1 focus:ring-violet-500">
+                </div>
+             </div>
+
+             <div class="space-y-2">
+                <label class="block">유튜브 링크 (YouTube URL)</label>
+                <input type="text" id="form-item-video-url" placeholder="https://www.youtube.com/watch?v=..." class="w-full h-11 bg-white/5 border border-white/10 rounded-xl px-4 text-white text-sm focus:border-violet-500/80 focus:outline-none focus:ring-1 focus:ring-violet-500">
+             </div>
+
+             <div class="space-y-2">
+                <label class="block">역할 & 직무 (Role & Task)</label>
+                <input type="text" id="form-item-role" placeholder="예: 메인 촬영 및 편집" class="w-full h-11 bg-white/5 border border-white/10 rounded-xl px-4 text-white text-sm focus:border-violet-500/80 focus:outline-none focus:ring-1 focus:ring-violet-500">
+             </div>
+
+             <div class="grid grid-cols-2 gap-4">
+                <div class="space-y-2">
+                   <label class="block">정렬 가중치 (Order)</label>
+                   <input type="number" id="form-item-order" class="w-full h-11 bg-white/5 border border-white/10 rounded-xl px-4 text-white text-sm focus:border-violet-500/80 focus:outline-none focus:ring-1 focus:ring-violet-500">
+                </div>
+             </div>
+
+             <div class="space-y-2">
+                <label class="block">작품 설명 (Description)</label>
+                <textarea id="form-item-desc" rows="4" class="w-full bg-white/5 border border-white/10 rounded-xl p-4 text-white text-sm focus:border-violet-500/80 focus:outline-none focus:ring-1 focus:ring-violet-500"></textarea>
+             </div>
+          </div>
+
+          <div class="pt-4 flex gap-3">
+             <button class="close-modal flex-1 h-12 bg-zinc-800 text-zinc-300 hover:text-white rounded-xl font-bold text-xs uppercase tracking-wider cursor-pointer transition-all active:scale-95">닫기</button>
+             <button id="form-item-save" class="flex-1 h-12 bg-violet-600 hover:bg-violet-500 text-white rounded-xl font-bold text-xs uppercase tracking-wider cursor-pointer transition-all active:scale-95 shadow-md">정보 저장하기</button>
+          </div>
+       </div>
+    </div>
+
+    <!-- F. Admin CMS Floating controller dashboard -->
+    <div id="admin-floating-dashboard" class="hidden fixed bottom-24 right-8 w-[22rem] max-h-[70vh] liquid-glass rounded-3xl p-6 z-[95] flex flex-col gap-5 border border-violet-500/20 shadow-2xl overflow-y-auto transition-all">
+       <div class="flex items-center justify-between pb-3 border-b border-white/5">
+          <div class="flex items-center gap-2">
+             <i data-lucide="database" class="w-4 h-4 text-violet-400"></i>
+             <h5 class="text-sm font-black text-white tracking-tight uppercase">데이터베이스 수동 컨트롤</h5>
+          </div>
+          <button onclick="toggleAdminDashboard()" class="text-zinc-500 hover:text-white transition-colors cursor-pointer p-1">
+             <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+       </div>
+
+       <div class="space-y-4">
+          <p class="text-[10px] text-zinc-500 leading-relaxed font-semibold">
+            이 필드에서 데이터베이스의 백업 복사본(JSON)을 수동으로 클립보드에 추출하거나, 백업본 코드를 입력 창에 넣어서 데이터를 직접 덮어쓰기(복원) 할 수 있습니다. Netlify 배포 후 유실 방지를 위한 파일 보관용 백업 용도로 추천합니다.
+          </p>
+          
+          <textarea id="admin-backup-json" rows="8" class="w-full bg-black/40 border border-white/10 rounded-xl p-3 text-[10px] font-mono leading-relaxed text-zinc-300 focus:outline-none focus:border-violet-500"></textarea>
+          
+          <div class="flex gap-2.5">
+             <button id="copy-backup-btn" class="flex-1 h-10 bg-violet-600/20 hover:bg-violet-600 border border-violet-500/30 text-white rounded-xl font-bold text-[10px] uppercase tracking-wider transition-all active:scale-95 cursor-pointer">COPY TO CLIPBOARD</button>
+             <button id="import-backup-btn" class="flex-1 h-10 bg-zinc-800 hover:bg-zinc-700 border border-white/10 text-zinc-200 rounded-xl font-bold text-[10px] uppercase tracking-wider transition-all active:scale-95 cursor-pointer">복원 적용</button>
+          </div>
+       </div>
+    </div>
+
+    <!-- H. Rich Precision Style and Text Editor Modal -->
+    <div id="rich-style-editor-modal" class="hidden fixed inset-0 bg-black/95 z-[200] transition-opacity duration-300 opacity-0 items-center justify-center p-4">
+       <div class="absolute inset-0 bg-gradient-to-tr from-violet-950/20 to-transparent opacity-40"></div>
+       <button class="close-modal absolute top-6 right-6 text-zinc-500 hover:text-white transition-colors cursor-pointer z-50 p-2">
+          <i data-lucide="x" class="w-6 h-6"></i>
+       </button>
+       <div class="w-full max-w-2xl liquid-glass-modal rounded-[2rem] p-8 md:p-10 z-10 space-y-6 max-h-[90vh] overflow-y-auto">
+          <div class="space-y-1 pb-4 border-b border-white/5">
+             <h4 class="text-xl md:text-2xl font-black text-white tracking-tight font-space">텍스트 및 스타일 정밀 편집</h4>
+             <p class="text-zinc-500 text-[10px] font-black uppercase tracking-widest">Precision Style & Text Formatting</p>
+          </div>
+
+          <div class="space-y-5 text-xs font-bold uppercase tracking-wider text-zinc-400">
+             <!-- Textarea Content -->
+             <div class="space-y-2">
+                <label class="block text-zinc-300">내용 (Text Content)</label>
+                <textarea id="editor-text-content" rows="4" class="w-full bg-white/5 border border-white/10 rounded-xl p-4 text-white text-sm focus:border-violet-500/80 focus:outline-none focus:ring-1 focus:ring-violet-500 font-sans leading-relaxed"></textarea>
+             </div>
+
+             <!-- Font Family -->
+             <div class="space-y-2">
+                <label class="block text-zinc-300">글꼴 스타일 (Font Family)</label>
+                <div id="editor-font-family" class="flex flex-wrap gap-2">
+                   <button data-val="font-sans" class="px-4 py-2.5 bg-white/5 border border-white/10 hover:border-violet-500 rounded-xl text-[10px] font-black text-white transition-all cursor-pointer">Inter (기본)</button>
+                   <button data-val="font-space" class="px-4 py-2.5 bg-white/5 border border-white/10 hover:border-violet-500 rounded-xl text-[10px] font-black text-white transition-all cursor-pointer">Space Grotesk (Tech)</button>
+                   <button data-val="font-mono" class="px-4 py-2.5 bg-white/5 border border-white/10 hover:border-violet-500 rounded-xl text-[10px] font-black text-white transition-all cursor-pointer">JetBrains Mono (Mono)</button>
+                </div>
+             </div>
+
+             <!-- Font Size -->
+             <div class="space-y-2">
+                <label class="block text-zinc-300">폰트 크기 (Font Size)</label>
+                <div id="editor-font-size" class="flex flex-wrap gap-1.5">
+                   <button data-val="text-xs" class="px-2.5 py-1.5 bg-white/5 border border-white/10 hover:border-violet-500 rounded-lg text-[10px] text-white transition-all cursor-pointer">XS</button>
+                   <button data-val="text-sm" class="px-2.5 py-1.5 bg-white/5 border border-white/10 hover:border-violet-500 rounded-lg text-[10px] text-white transition-all cursor-pointer">SM</button>
+                   <button data-val="text-base" class="px-2.5 py-1.5 bg-white/5 border border-white/10 hover:border-violet-500 rounded-lg text-[10px] text-white transition-all cursor-pointer">MD (Base)</button>
+                   <button data-val="text-lg" class="px-2.5 py-1.5 bg-white/5 border border-white/10 hover:border-violet-500 rounded-lg text-[10px] text-white transition-all cursor-pointer">LG</button>
+                   <button data-val="text-xl" class="px-2.5 py-1.5 bg-white/5 border border-white/10 hover:border-violet-500 rounded-lg text-[10px] text-white transition-all cursor-pointer">XL</button>
+                   <button data-val="text-2xl" class="px-2.5 py-1.5 bg-white/5 border border-white/10 hover:border-violet-500 rounded-lg text-[10px] text-white transition-all cursor-pointer">2XL</button>
+                   <button data-val="text-3xl" class="px-2.5 py-1.5 bg-white/5 border border-white/10 hover:border-violet-500 rounded-lg text-[10px] text-white transition-all cursor-pointer">3XL</button>
+                   <button data-val="text-4xl" class="px-2.5 py-1.5 bg-white/5 border border-white/10 hover:border-violet-500 rounded-lg text-[10px] text-white transition-all cursor-pointer">4XL</button>
+                   <button data-val="text-5xl" class="px-2.5 py-1.5 bg-white/5 border border-white/10 hover:border-violet-500 rounded-lg text-[10px] text-white transition-all cursor-pointer">5XL</button>
+                   <button data-val="text-6xl" class="px-2.5 py-1.5 bg-white/5 border border-white/10 hover:border-violet-500 rounded-lg text-[10px] text-white transition-all cursor-pointer">6XL</button>
+                   <button data-val="text-8xl" class="px-2.5 py-1.5 bg-white/5 border border-white/10 hover:border-violet-500 rounded-lg text-[10px] text-white transition-all cursor-pointer">8XL</button>
+                </div>
+             </div>
+
+             <!-- Font Weight -->
+             <div class="space-y-2">
+                <label class="block text-zinc-300">글자 굵기 (Font Weight)</label>
+                <div id="editor-font-weight" class="flex flex-wrap gap-2">
+                   <button data-val="font-normal" class="px-4 py-2 bg-white/5 border border-white/10 hover:border-violet-500 rounded-xl text-[10px] text-white transition-all cursor-pointer">Normal</button>
+                   <button data-val="font-medium" class="px-4 py-2 bg-white/5 border border-white/10 hover:border-violet-500 rounded-xl text-[10px] text-white transition-all cursor-pointer">Medium</button>
+                   <button data-val="font-semibold" class="px-4 py-2 bg-white/5 border border-white/10 hover:border-violet-500 rounded-xl text-[10px] text-white transition-all cursor-pointer">Semibold</button>
+                   <button data-val="font-bold" class="px-4 py-2 bg-white/5 border border-white/10 hover:border-violet-500 rounded-xl text-[10px] text-white transition-all cursor-pointer">Bold</button>
+                   <button data-val="font-extrabold" class="px-4 py-2 bg-white/5 border border-white/10 hover:border-violet-500 rounded-xl text-[10px] text-white transition-all cursor-pointer">Extrabold</button>
+                   <button data-val="font-black" class="px-4 py-2 bg-white/5 border border-white/10 hover:border-violet-500 rounded-xl text-[10px] text-white transition-all cursor-pointer">Black</button>
+                </div>
+             </div>
+
+             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <!-- Alignment -->
+                <div class="space-y-2">
+                   <label class="block text-zinc-300">정렬 (Alignment)</label>
+                   <div id="editor-align" class="flex gap-2">
+                      <button data-val="text-left" class="flex-1 py-2.5 bg-white/5 border border-white/10 hover:border-violet-500 rounded-xl text-[10px] text-white transition-all cursor-pointer flex items-center justify-center gap-1"><i data-lucide="align-left" class="w-3.5 h-3.5"></i> 좌측</button>
+                      <button data-val="text-center" class="flex-1 py-2.5 bg-white/5 border border-white/10 hover:border-violet-500 rounded-xl text-[10px] text-white transition-all cursor-pointer flex items-center justify-center gap-1"><i data-lucide="align-center" class="w-3.5 h-3.5"></i> 중앙</button>
+                      <button data-val="text-right" class="flex-1 py-2.5 bg-white/5 border border-white/10 hover:border-violet-500 rounded-xl text-[10px] text-white transition-all cursor-pointer flex items-center justify-center gap-1"><i data-lucide="align-right" class="w-3.5 h-3.5"></i> 우측</button>
+                   </div>
+                </div>
+
+                <!-- Letter Spacing -->
+                <div class="space-y-2">
+                   <label class="block text-zinc-300">자간 (Letter Spacing)</label>
+                   <select id="editor-letter-spacing" class="w-full h-11 bg-[#0f0e13] border border-white/10 rounded-xl px-4 text-white text-xs focus:border-violet-500 cursor-pointer focus:outline-none focus:ring-1 focus:ring-violet-500">
+                      <option value="tracking-tighter">Tighter</option>
+                      <option value="tracking-tight">Tight</option>
+                      <option value="tracking-normal" selected>Normal</option>
+                      <option value="tracking-wide">Wide</option>
+                      <option value="tracking-wider">Wider</option>
+                      <option value="tracking-widest">Widest</option>
+                   </select>
+                </div>
+             </div>
+
+             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <!-- Line Height -->
+                <div class="space-y-2">
+                   <label class="block text-zinc-300">행간 (Line Height)</label>
+                   <select id="editor-line-height" class="w-full h-11 bg-[#0f0e13] border border-white/10 rounded-xl px-4 text-white text-xs focus:border-violet-500 cursor-pointer focus:outline-none focus:ring-1 focus:ring-violet-500">
+                      <option value="leading-none">Leading None</option>
+                      <option value="leading-tight">Leading Tight</option>
+                      <option value="leading-snug">Leading Snug</option>
+                      <option value="leading-normal" selected>Leading Normal</option>
+                      <option value="leading-relaxed">Leading Relaxed</option>
+                      <option value="leading-loose">Leading Loose</option>
+                   </select>
+                </div>
+
+                <!-- Text Color -->
+                <div class="space-y-2">
+                   <label class="block text-zinc-300">글자 색상 (Text Color)</label>
+                   <select id="editor-text-color" class="w-full h-11 bg-[#0f0e13] border border-white/10 rounded-xl px-4 text-white text-xs focus:border-violet-500 cursor-pointer focus:outline-none focus:ring-1 focus:ring-violet-500">
+                      <option value="text-white">White (밝음)</option>
+                      <option value="text-slate-200">Slate (기본 연백)</option>
+                      <option value="text-zinc-400">Zinc 400 (회색)</option>
+                      <option value="text-zinc-500">Zinc 500 (어두운 회색)</option>
+                      <option value="text-violet-500">Violet (보라)</option>
+                      <option value="text-violet-400">Violet Light (연보라)</option>
+                      <option value="text-emerald-400">Emerald (녹색)</option>
+                   </select>
+                </div>
+             </div>
+          </div>
+
+          <div class="pt-4 flex gap-3">
+             <button id="editor-cancel-btn" class="flex-1 h-12 bg-zinc-800 text-zinc-300 hover:text-white rounded-xl font-bold text-xs uppercase tracking-wider cursor-pointer transition-all active:scale-95 border border-white/5">취소</button>
+             <button id="editor-save-btn" class="flex-1 h-12 bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl font-bold text-xs uppercase tracking-wider cursor-pointer transition-all active:scale-95 shadow-md">완료 및 스타일 적용</button>
+          </div>
+       </div>
+    </div>
+
+    <!-- G. Admin Login password popunder modal -->
+    <div id="login-overlay" class="hidden fixed inset-0 z-[140] bg-black/90 backdrop-blur-xl items-center justify-center p-6">
+       <div class="w-full max-w-sm bg-zinc-900 p-8 rounded-[2rem] border border-white/5 shadow-2xl relative">
+          <button id="close-login-btn" class="absolute top-6 right-6 text-zinc-500 hover:text-white cursor-pointer p-1">
+             <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+          
+          <div class="w-12 h-12 bg-violet-600 rounded-xl flex items-center justify-center mb-6 shadow-lg shadow-violet-500/20">
+             <i data-lucide="lock" class="w-5 h-5 text-white"></i>
+          </div>
+          
+          <h2 class="text-2xl font-black mb-1.5 text-white uppercase tracking-widest">Admin Access</h2>
+          <p class="text-xs text-slate-500 mb-8 uppercase tracking-widest font-semibold">Restricted Area</p>
+          
+          <form id="login-form" class="space-y-4">
+             <div class="space-y-1">
+                <input type="password" id="login-password-input" placeholder="ENTER PASSWORD" class="w-full bg-white/5 border border-white/10 h-14 text-center tracking-[0.5em] text-white focus:border-violet-500 rounded-2xl transition-colors font-sans focus:outline-none focus:ring-1 focus:ring-violet-500">
+                <p id="login-error-text" class="hidden text-[9px] text-red-500 font-bold pl-1 uppercase tracking-widest mt-1">Invalid Admin Password. Please try again.</p>
+             </div>
+             <button type="submit" class="w-full h-14 bg-violet-600 text-white hover:bg-violet-500 font-extrabold uppercase tracking-widest rounded-2xl transition-all shadow-lg shadow-violet-500/15 cursor-pointer active:scale-95">Verify</button>
+          </form>
+          <p class="mt-8 text-[9px] text-slate-700 text-center uppercase tracking-widest font-semibold">Restricted access for portfolio management only.</p>
+       </div>
+    </div>
+
+
+    <!-- Bootstrap script module link -->
+    <script type="module" src="./script.js"></script>
   </body>
 </html>

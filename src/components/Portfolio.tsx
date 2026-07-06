@@ -991,7 +991,7 @@ export default function Portfolio({
                             </div>
                              <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity" />
                            </div>
-                        ) : (item.category && item.category.toUpperCase().includes('PHOTO')) || (item.images && item.images.length > 0) ? (
+                        ) : (item.category && item.category.toUpperCase().includes('PHOTO')) || (item.images && item.images.length > 0) || item.category === 'COMMERCE' ? (
                            <div 
                              className="w-full h-full relative group cursor-pointer"
                              onClick={() => {
@@ -1003,7 +1003,7 @@ export default function Portfolio({
                              }}
                            >
                              <img 
-                               src={getProcessedImageUrl(item.thumbnailUrl || (item.images && item.images[0]) || '')} 
+                               src={getProcessedImageUrl(item.thumbnailUrl || (item.images && item.images[0]) || (item.category === 'COMMERCE' ? 'https://images.unsplash.com/photo-1460881680858-30d872d5b530?q=80&w=1200' : ''))} 
                                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" 
                                alt={item.title} 
                                referrerPolicy="no-referrer"
@@ -1713,7 +1713,7 @@ export default function Portfolio({
                 <div className="relative w-full py-28 md:py-40 px-6 md:px-[10%] border-b border-white/5 overflow-hidden z-10 flex flex-col justify-center bg-[#07060a]">
                   <div className="absolute inset-0 z-0">
                     <img 
-                      src={getProcessedImageUrl(localItem.thumbnailUrl || '')} 
+                      src={getProcessedImageUrl(localItem.thumbnailUrl || (localItem.category === 'COMMERCE' ? 'https://images.unsplash.com/photo-1460881680858-30d872d5b530?q=80&w=1200' : ''))} 
                       className="w-full h-full object-cover opacity-20 filter blur-sm scale-105" 
                       alt="Banner background" 
                       referrerPolicy="no-referrer"
