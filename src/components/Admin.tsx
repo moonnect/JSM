@@ -28,7 +28,9 @@ const createImage = (url: string): Promise<HTMLImageElement> =>
 // Helper function to get cropped image with downscaling/compression to fit localStorage
 const getCroppedImg = async (
   imageSrc: string,
-  pixelCrop: { x: number; y: number; width: number; height: number }
+  pixelCrop: { x: number; y: number; width: number; height: number },
+  maxDimension = 900,
+  quality = 0.65
 ): Promise<string> => {
   const image = await createImage(imageSrc);
   const canvas = document.createElement('canvas');
@@ -36,17 +38,16 @@ const getCroppedImg = async (
 
   if (!ctx) return '';
 
-  const MAX_DIMENSION = 900;
   let width = pixelCrop.width;
   let height = pixelCrop.height;
 
-  if (width > MAX_DIMENSION || height > MAX_DIMENSION) {
+  if (width > maxDimension || height > maxDimension) {
     if (width > height) {
-      height = Math.round((height * MAX_DIMENSION) / width);
-      width = MAX_DIMENSION;
+      height = Math.round((height * maxDimension) / width);
+      width = maxDimension;
     } else {
-      width = Math.round((width * MAX_DIMENSION) / height);
-      height = MAX_DIMENSION;
+      width = Math.round((width * maxDimension) / height);
+      height = maxDimension;
     }
   }
 
@@ -65,7 +66,7 @@ const getCroppedImg = async (
     height
   );
 
-  return canvas.toDataURL('image/jpeg', 0.65);
+  return canvas.toDataURL('image/jpeg', quality);
 };
 
 // Automatically compress and downscale file uploads to prevent exceeding localStorage 5MB limit
@@ -170,7 +171,13 @@ export default function Admin({
   const handleCropSave = async () => {
     if (imageToCrop && croppedAreaPixels && croppingTarget) {
       try {
-        const croppedImage = await getCroppedImg(imageToCrop, croppedAreaPixels);
+        let maxDim = 900;
+        let qual = 0.65;
+        if (croppingTarget.type === 'hero') {
+          maxDim = 2400;
+          qual = 0.9;
+        }
+        const croppedImage = await getCroppedImg(imageToCrop, croppedAreaPixels, maxDim, qual);
         
         if (croppingTarget.type === 'hero') {
           setLocalData(prev => ({ ...prev, heroImage: croppedImage }));
@@ -901,12 +908,21 @@ export default function Admin({
                           />
                         </label>
                       </div>
-                      <Input 
-                        value={localData.heroImage}
-                        onChange={e => setLocalData(prev => ({ ...prev, heroImage: e.target.value }))}
-                        placeholder="이미지 URL 직접 입력"
-                        className="bg-zinc-950 border-zinc-800 text-xs"
-                      />
+                      <div className="flex gap-2">
+                        <Input 
+                          value={localData.heroImage}
+                          onChange={e => setLocalData(prev => ({ ...prev, heroImage: e.target.value }))}
+                          placeholder="이미지 URL 직접 입력"
+                          className="bg-zinc-950 border-zinc-800 text-xs flex-1"
+                        />
+                        <button
+                          type="button"
+                          onClick={() => setLocalData(prev => ({ ...prev, heroImage: "https://i.ibb.co/Rp91bRLL/image.png" }))}
+                          className="px-3 py-1.5 bg-zinc-850 hover:bg-zinc-800 text-white rounded text-xs transition-colors border border-zinc-800 whitespace-nowrap"
+                        >
+                          기본 고화질 복원
+                        </button>
+                      </div>
                     </div>
                   </div>
                 <div className="space-y-2">

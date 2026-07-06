@@ -109,6 +109,8 @@ export default function Portfolio({
       case 'experienceHeader': return data.sectionTitles?.experience || "Experience Journey";
       case 'worksTagline': return "Showcase";
       case 'worksHeader': return data.sectionTitles?.works || "Activity History";
+      case 'footerCopyright': return `© 2026 ${data.name || 'JEON SEUNG MOON'}. ALL RIGHTS RESERVED.`;
+      case 'footerPortfolioText': return "CINEMATOGRAPHER PORTFOLIO";
       default: return "";
     }
   };
@@ -118,15 +120,43 @@ export default function Portfolio({
     const currentStyles = data.textStyles || {};
     const defaultText = getDefaultText(key);
     const existing = currentStyles[key] || { text: defaultText };
+    
+    const updatedStyles = {
+      ...currentStyles,
+      [key]: {
+        ...existing,
+        ...updates
+      }
+    };
+
+    let topLevelUpdate: Partial<PortfolioData> = {};
+    if (updates.text !== undefined) {
+      if (key === 'aboutName') topLevelUpdate = { name: updates.text };
+      else if (key === 'aboutRole') topLevelUpdate = { role: updates.text };
+      else if (key === 'aboutHeadline') topLevelUpdate = { aboutHeadline: updates.text };
+      else if (key === 'aboutDescription') topLevelUpdate = { about: updates.text };
+      else if (key === 'aboutGoal') topLevelUpdate = { goal: updates.text };
+      else if (key === 'worksHeader') {
+        topLevelUpdate = {
+          sectionTitles: {
+            ...(data.sectionTitles || {}),
+            works: updates.text
+          }
+        };
+      } else if (key === 'experienceHeader') {
+        topLevelUpdate = {
+          sectionTitles: {
+            ...(data.sectionTitles || {}),
+            experience: updates.text
+          }
+        };
+      }
+    }
+
     onUpdate({
       ...data,
-      textStyles: {
-        ...currentStyles,
-        [key]: {
-          ...existing,
-          ...updates
-        }
-      }
+      ...topLevelUpdate,
+      textStyles: updatedStyles
     });
   };
 
@@ -198,6 +228,14 @@ export default function Portfolio({
   };
 
   const getText = (key: string, defaultText: string) => {
+    if (key === 'aboutName' && data.name) return data.name;
+    if (key === 'aboutRole' && data.role) return data.role;
+    if (key === 'aboutHeadline' && data.aboutHeadline) return data.aboutHeadline;
+    if (key === 'aboutDescription' && data.about) return data.about;
+    if (key === 'aboutGoal' && data.goal) return data.goal;
+    if (key === 'worksHeader' && data.sectionTitles?.works) return data.sectionTitles.works;
+    if (key === 'experienceHeader' && data.sectionTitles?.experience) return data.sectionTitles.experience;
+    
     return data.textStyles?.[key]?.text ?? defaultText;
   };
 
@@ -526,13 +564,24 @@ export default function Portfolio({
           <div className="absolute inset-0 z-0">
             <div className="absolute inset-0 bg-[#050507]" />
             <img 
-              src={getProcessedImageUrl(data.heroImage) || "https://images.unsplash.com/photo-1594909122845-11baa439b7bf?auto=format&fit=crop&q=80&w=2000"} 
-              className="w-full h-full object-cover opacity-40 shadow-2xl transition-all duration-1000"
+              src={getProcessedImageUrl(data.heroImage) || "https://i.ibb.co/Rp91bRLL/image.png"} 
+              className="w-full h-full object-cover opacity-100 shadow-2xl transition-all duration-1000"
               alt="Hero Cinematic"
               referrerPolicy="no-referrer"
             />
             {isAdmin && (
-              <div className="absolute top-28 right-8 z-[60]">
+              <div className="absolute top-28 right-8 z-[60] flex flex-col sm:flex-row gap-2">
+                <button
+                  type="button"
+                  onClick={() => {
+                    if (onUpdate) {
+                      onUpdate({ ...data, heroImage: "https://i.ibb.co/Rp91bRLL/image.png" });
+                    }
+                  }}
+                  className="px-3 py-2.5 rounded-xl bg-zinc-850/80 hover:bg-zinc-800 text-white transition-all shadow-xl border border-white/10 active:scale-95 text-[10px] font-bold tracking-wider backdrop-blur-md"
+                >
+                  기본 고화질 이미지로 복원
+                </button>
                 <label className="p-2.5 rounded-xl bg-violet-600/80 hover:bg-violet-600 text-white transition-all shadow-xl border border-violet-500/30 cursor-pointer flex items-center gap-1.5 active:scale-95 text-[10px] font-bold tracking-wider">
                   <Icons.Camera size={14} />
                   <span>배경 이미지 업로드/교체</span>
@@ -543,7 +592,7 @@ export default function Portfolio({
                     onChange={async (e) => {
                       const file = e.target.files?.[0];
                       if (file) {
-                        const base64 = await compressImage(file);
+                        const base64 = await compressImage(file, 2400, 0.9);
                         if (onUpdate) {
                           onUpdate({ ...data, heroImage: base64 });
                         }
@@ -1415,15 +1464,43 @@ export default function Portfolio({
       </section>
 
       <footer className="py-24 px-6 md:px-[10%] text-center bg-transparent relative z-10">
-        <div className="flex flex-col items-center gap-8">
+        <div className="flex flex-col items-center gap-8 w-full max-w-4xl mx-auto">
           <div className="flex items-center gap-4">
             <div className="w-10 h-10 liquid-glass border border-white/10 rounded-xl flex items-center justify-center font-bold text-white text-xs">JM</div>
             <span className="text-2xl font-black tracking-tighter text-white">{data.name}</span>
           </div>
           <div className="w-16 h-[1px] bg-white/10" />
-          <p className="text-[10px] text-slate-700 tracking-[0.6em] font-medium">
-            © 2026 {data.name} • ALL RIGHTS RESERVED
-          </p>
+          
+          <div className="flex flex-col sm:flex-row justify-between items-center w-full gap-4 pt-8 border-t border-white/5">
+            <div className="relative group">
+              {renderInlineEditable(
+                "footerCopyright",
+                `© 2026 ${data.name || 'JEON SEUNG MOON'}. ALL RIGHTS RESERVED.`,
+                "text-[10px] text-slate-700 tracking-[0.6em] font-medium uppercase",
+                (classes, highlight, text) => (
+                  <p className={`${classes} ${highlight} relative`}>
+                    {text}
+                    {renderInlineEditor("footerCopyright")}
+                  </p>
+                )
+              )}
+            </div>
+            
+            <div className="relative group">
+              {renderInlineEditable(
+                "footerPortfolioText",
+                "CINEMATOGRAPHER PORTFOLIO",
+                "text-[10px] text-slate-700 tracking-[0.6em] font-medium uppercase",
+                (classes, highlight, text) => (
+                  <p className={`${classes} ${highlight} relative`}>
+                    {text}
+                    {renderInlineEditor("footerPortfolioText")}
+                  </p>
+                )
+              )}
+            </div>
+          </div>
+
           <div className="flex gap-4 mt-8">
              <div className="w-[2px] h-[2px] rounded-full bg-slate-900" />
              <div className="w-[2px] h-[2px] rounded-full bg-slate-900" />

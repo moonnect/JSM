@@ -23,7 +23,7 @@ async function initFirebase() {
       if (config && config.apiKey) {
         // Load firebase modules dynamically via native imports
         const { initializeApp } = await import("https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js");
-        const { getFirestore, doc, getDoc, setDoc } = await import("https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js");
+        const { initializeFirestore, doc, getDoc, setDoc } = await import("https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js");
         
         const app = initializeApp({
           apiKey: config.apiKey,
@@ -35,7 +35,9 @@ async function initFirebase() {
         });
         
         const dbId = config.firestoreDatabaseId || "ai-studio-e73a48ad-828a-4364-bc9e-1acf14319534";
-        db = getFirestore(app, dbId);
+        db = initializeFirestore(app, {
+          experimentalForceLongPolling: true
+        }, dbId);
         
         console.log("Firestore successfully linked. DB ID:", dbId);
         updateDbIndicator(true);
@@ -103,6 +105,105 @@ async function compressImage(file, maxDim = 900, quality = 0.65) {
   });
 }
 
+// Dynamically downscale base64 image strings to stay under Firestore's 1MB limit
+function downscaleBase64Image(base64Str, maxDim, quality) {
+  return new Promise((resolve) => {
+    const img = new Image();
+    img.onload = () => {
+      const canvas = document.createElement('canvas');
+      let width = img.width;
+      let height = img.height;
+      if (width > maxDim || height > maxDim) {
+        if (width > height) {
+          height = Math.round((height * maxDim) / width);
+          width = maxDim;
+        } else {
+          width = Math.round((width * maxDim) / height);
+          height = maxDim;
+        }
+      }
+      canvas.width = width;
+      canvas.height = height;
+      const ctx = canvas.getContext('2d');
+      if (ctx) {
+        ctx.drawImage(img, 0, 0, width, height);
+        resolve(canvas.toDataURL('image/jpeg', quality));
+      } else {
+        resolve(base64Str);
+      }
+    };
+    img.onerror = () => resolve(base64Str);
+    img.src = base64Str;
+  });
+}
+
+async function compressAllBase64Images(maxDim, quality) {
+  if (!portfolioData) return;
+  
+  // Recursive helper to traverse and compress any base64 image strings found anywhere in the object tree
+  async function traverseAndCompress(obj) {
+    if (!obj || typeof obj !== 'object') return;
+    
+    for (let key in obj) {
+      if (Object.prototype.hasOwnProperty.call(obj, key)) {
+        const val = obj[key];
+        if (typeof val === 'string' && val.startsWith('data:')) {
+          obj[key] = await downscaleBase64Image(val, maxDim, quality);
+        } else if (typeof val === 'object' && val !== null) {
+          await traverseAndCompress(val);
+        }
+      }
+    }
+  }
+  
+  await traverseAndCompress(portfolioData);
+}
+
+async function optimizePortfolioSize() {
+  let serialized = JSON.stringify(portfolioData);
+  const LIMIT = 950000; // 950KB (Firestore limit is 1,048,576 bytes)
+  
+  if (serialized.length <= LIMIT) {
+    return; // Already within limits
+  }
+  
+  console.log(`Current data size (${serialized.length} bytes) exceeds limit (${LIMIT} bytes). Starting automated compression...`);
+  
+  // Phase 1: Try mild compression (700px, 0.55 quality)
+  await compressAllBase64Images(700, 0.55);
+  serialized = JSON.stringify(portfolioData);
+  if (serialized.length <= LIMIT) {
+    console.log(`Mild compression successful: New size is ${serialized.length} bytes`);
+    return;
+  }
+  
+  // Phase 2: Try aggressive compression (500px, 0.45 quality)
+  console.log(`Data size (${serialized.length} bytes) is still too large. Applying aggressive compression...`);
+  await compressAllBase64Images(500, 0.45);
+  serialized = JSON.stringify(portfolioData);
+  if (serialized.length <= LIMIT) {
+    console.log(`Aggressive compression successful: New size is ${serialized.length} bytes`);
+    return;
+  }
+  
+  // Phase 3: Try super aggressive compression (400px, 0.35 quality) and prune long image arrays if still too big
+  console.log(`Data size (${serialized.length} bytes) is still too large. Applying super aggressive compression and pruning...`);
+  await compressAllBase64Images(400, 0.35);
+  
+  // If still too large, let's limit gallery images to maximum 4 per item to fit under 1MB
+  if (JSON.stringify(portfolioData).length > LIMIT) {
+    if (portfolioData.items) {
+      portfolioData.items.forEach(item => {
+        if (item.images && item.images.length > 4) {
+          item.images = item.images.slice(0, 4);
+        }
+      });
+    }
+  }
+  
+  console.log(`Final optimized data size: ${JSON.stringify(portfolioData).length} bytes`);
+}
+
 // Load Portfolio Data
 async function loadPortfolioData() {
   // If static baked-in data is present, use it immediately (Interviewer/Public Mode)
@@ -153,33 +254,68 @@ async function loadPortfolioData() {
 }
 
 function sanitizeNewVideo() {
+  let needsSave = false;
   if (portfolioData && portfolioData.items) {
     portfolioData.items.forEach(item => {
       if (item.title === 'New Video' || item.title === 'NEW VIDEO') {
         item.title = 'Utre';
+        needsSave = true;
       }
       if (item.category === 'New Video' || item.category === 'NEW VIDEO') {
         item.category = 'Utre';
+        needsSave = true;
       }
 
-      // Restore default gallery images and thumbnails if they are lost or empty in cache/Firestore
-      const defaultItem = INITIAL_DATA.items.find(d => d.id === item.id);
+      // Restore default gallery images and thumbnails if they are lost, empty, or corrupted in cache/Firestore
+      const defaultItem = INITIAL_DATA.items.find(d => {
+        if (d.id === item.id) return true;
+        if (d.title && item.title) {
+          const t1 = d.title.toLowerCase().trim();
+          const t2 = item.title.toLowerCase().trim();
+          if (t1 === t2) return true;
+          if (t1.includes('cosegg') && t2.includes('cosegg')) return true;
+          if (t1.includes('utre') && t2.includes('utre')) return true;
+          if (t1.includes('saynid') && t2.includes('saynid')) return true;
+          if (t1.includes('nonandnon') && t2.includes('nonandnon')) return true;
+        }
+        return false;
+      });
       if (defaultItem) {
-        if (!item.images || item.images.length === 0) {
+        const isBrandPhoto = (item.category && (
+          item.category.toUpperCase().includes('PHOTO') ||
+          item.category.toUpperCase().includes('SAYNID') ||
+          item.category.toUpperCase().includes('COSEGG') ||
+          item.category.toUpperCase().includes('NONANDNON') ||
+          item.category.toUpperCase().includes('UTRE')
+        )) || (defaultItem.category && defaultItem.category.toUpperCase().includes('PHOTO'));
+        
+        const hasValidImages = item.images && item.images.length > 0 && item.images.every(img => img && (img.startsWith('http') || img.startsWith('data:')));
+        if (!hasValidImages || (isBrandPhoto && defaultItem.images && item.images.length < defaultItem.images.length)) {
           if (defaultItem.images && defaultItem.images.length > 0) {
             item.images = [...defaultItem.images];
+            needsSave = true;
           }
         }
-        if (!item.thumbnailUrl) {
+        if (!item.thumbnailUrl || item.thumbnailUrl.trim() === "" || (!item.thumbnailUrl.startsWith("http") && !item.thumbnailUrl.startsWith("data:image/"))) {
           item.thumbnailUrl = defaultItem.thumbnailUrl || "";
+          needsSave = true;
         }
       }
     });
+  }
+
+  if (needsSave) {
+    console.log("Auto-recovered corrupted images or data fields. Saving fixed database state...");
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(portfolioData));
+    setTimeout(() => {
+      savePortfolioData();
+    }, 1000);
   }
 }
 
 // Save Portfolio Data
 async function savePortfolioData() {
+  await optimizePortfolioSize();
   localStorage.setItem(STORAGE_KEY, JSON.stringify(portfolioData));
   
   if (db) {
@@ -220,7 +356,11 @@ function render() {
   if (!portfolioData) return;
 
   // 1. Core Profile Details
-  $('#hero-bg-img').src = portfolioData.heroImage || "https://images.unsplash.com/photo-1594909122845-11baa439b7bf?auto=format&fit=crop&q=80&w=2000";
+  const heroImg = $('#hero-bg-img');
+  if (heroImg) {
+    heroImg.src = portfolioData.heroImage || "https://images.unsplash.com/photo-1594909122845-11baa439b7bf?auto=format&fit=crop&q=80&w=2000";
+    heroImg.referrerPolicy = "no-referrer";
+  }
   
   // Update fields with dynamic values
   bindTextField('heroTagline', 'Visual Storyteller');
@@ -654,6 +794,21 @@ function renderWorks() {
       const upperCategory = category.toUpperCase().trim();
       const itemCatUpper = (item.category || '').toUpperCase().trim();
 
+      // Look up default baseline item to guarantee robust fallback checks
+      const defaultItem = INITIAL_DATA.items.find(d => {
+        if (d.id === item.id) return true;
+        if (d.title && item.title) {
+          const t1 = d.title.toLowerCase().trim();
+          const t2 = item.title.toLowerCase().trim();
+          if (t1 === t2) return true;
+          if (t1.includes('cosegg') && t2.includes('cosegg')) return true;
+          if (t1.includes('utre') && t2.includes('utre')) return true;
+          if (t1.includes('saynid') && t2.includes('saynid')) return true;
+          if (t1.includes('nonandnon') && t2.includes('nonandnon')) return true;
+        }
+        return false;
+      });
+
       // Thumbnail resolution logic: prioritize custom base64, then high resolution maxresdefault.jpg
       let thumbUrl = item.thumbnailUrl;
       const ytId = getYoutubeId(item.videoUrl);
@@ -670,7 +825,7 @@ function renderWorks() {
         // Group Stack Collection Card
         cardBodyHTML = `
           <div class="aspect-video relative overflow-hidden bg-slate-900 border border-white/5 rounded-lg mb-8 group-hover:border-violet-500/50 transition-all duration-700 shadow-2xl flex items-center justify-center cursor-pointer collection-trigger" data-group="${item.group}">
-            <img src="${thumbUrl}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 opacity-60" alt="${item.title}">
+            <img src="${thumbUrl}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 opacity-60" alt="${item.title}" referrerpolicy="no-referrer">
             <div class="absolute top-4 right-4 z-20">
               <div class="liquid-glass border-white/20 px-4 py-2 rounded-xl flex items-center gap-2">
                 <i data-lucide="layers" class="w-3.5 h-3.5 text-violet-400"></i>
@@ -695,11 +850,20 @@ function renderWorks() {
             ` : ''}
           </div>
         `;
-      } else if (upperCategory === 'BRAND PHOTO' || upperCategory === 'PHOTO' || itemCatUpper === 'BRAND PHOTO' || itemCatUpper === 'PHOTO' || (item.images && item.images.length > 0)) {
+      } else if (
+        upperCategory === 'BRAND PHOTO' || upperCategory === 'PHOTO' ||
+        itemCatUpper === 'BRAND PHOTO' || itemCatUpper === 'PHOTO' ||
+        upperCategory.includes('SAYNID') || itemCatUpper.includes('SAYNID') ||
+        upperCategory.includes('COSEGG') || itemCatUpper.includes('COSEGG') ||
+        upperCategory.includes('NONANDNON') || itemCatUpper.includes('NONANDNON') ||
+        upperCategory.includes('UTRE') || itemCatUpper.includes('UTRE') ||
+        (item.images && item.images.length > 0) ||
+        (defaultItem && defaultItem.category && defaultItem.category.toUpperCase().includes('PHOTO'))
+      ) {
         // Brand Photo Slideshow trigger card
         cardBodyHTML = `
           <div class="aspect-video relative overflow-hidden bg-slate-900 border border-white/5 rounded-lg mb-8 group-hover:border-violet-500/50 transition-all duration-700 shadow-2xl flex items-center justify-center cursor-pointer photo-trigger" data-id="${item.id}">
-            <img src="${thumbUrl}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" alt="${item.title}">
+            <img src="${thumbUrl}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" alt="${item.title}" referrerpolicy="no-referrer">
             <div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col items-center justify-center gap-2.5 backdrop-blur-sm">
                <button class="liquid-glass text-white font-bold tracking-widest text-[10px] px-6 py-3 h-auto rounded-xl border-white/20 min-w-[140px] uppercase pointer-events-none">more</button>
             </div>
@@ -709,7 +873,7 @@ function renderWorks() {
         // Live Commerce Case Study trigger card
         cardBodyHTML = `
           <div class="aspect-video relative overflow-hidden bg-slate-900 border border-white/5 rounded-lg mb-8 group-hover:border-violet-500/50 transition-all duration-700 shadow-2xl flex items-center justify-center cursor-pointer commerce-trigger" data-id="${item.id}">
-            <img src="${thumbUrl}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" alt="${item.title}">
+            <img src="${thumbUrl}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" alt="${item.title}" referrerpolicy="no-referrer">
             <div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col items-center justify-center gap-2.5 backdrop-blur-sm">
                <button class="liquid-glass text-white font-bold tracking-widest text-[10px] px-6 py-3 h-auto rounded-xl border-white/20 min-w-[140px] uppercase pointer-events-none">Open Case Study</button>
             </div>
@@ -719,7 +883,7 @@ function renderWorks() {
         // Standard video player card (Popup triggers for seamless performance)
         cardBodyHTML = `
           <div class="aspect-video relative overflow-hidden bg-slate-900 border border-white/5 rounded-lg mb-8 group-hover:border-violet-500/50 transition-all duration-700 shadow-2xl flex items-center justify-center cursor-pointer video-trigger" data-url="${item.videoUrl}">
-            <img src="${thumbUrl}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 opacity-85" alt="${item.title}">
+            <img src="${thumbUrl}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 opacity-85" alt="${item.title}" referrerpolicy="no-referrer">
             <div class="absolute inset-0 flex flex-col items-center justify-center gap-2.5 z-10 transition-transform group-hover:scale-110">
                <div class="w-14 h-14 rounded-full bg-violet-600/30 border border-violet-500/40 flex items-center justify-center backdrop-blur-md">
                   <i data-lucide="play" class="w-6 h-6 text-white ml-0.5"></i>
@@ -961,6 +1125,17 @@ function openCollectionModal(groupName, itemsList) {
   bindTextField(`group-title-${groupName}`, currentGroupTitle);
 
   itemsList.forEach((item, idx) => {
+    // Real-time recovery from baseline to avoid any image/thumbnail loss or corruption
+    const defaultItem = INITIAL_DATA.items.find(d => d.id === item.id);
+    if (defaultItem) {
+      if (!item.thumbnailUrl) {
+        item.thumbnailUrl = defaultItem.thumbnailUrl || "";
+      }
+      if (!item.images || item.images.length === 0) {
+        item.images = defaultItem.images ? [...defaultItem.images] : [];
+      }
+    }
+
     const card = document.createElement('div');
     card.className = "bg-white/5 border border-white/5 rounded-2xl p-5 hover:bg-white/10 hover:border-violet-500/20 transition-all duration-300 group flex flex-col gap-4 relative";
     
@@ -972,7 +1147,7 @@ function openCollectionModal(groupName, itemsList) {
          ${ytId ? `
            <iframe src="https://www.youtube.com/embed/${ytId}?autoplay=0&mute=0&playsinline=1" class="w-full h-full border-0 rounded-xl" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
          ` : `
-           <img src="${thumb}" class="w-full h-full object-cover opacity-80" alt="${item.title}">
+           <img src="${thumb}" class="w-full h-full object-cover opacity-80" alt="${item.title}" referrerpolicy="no-referrer">
          `}
       </div>
       <div class="flex-1 flex flex-col justify-between">
@@ -1021,6 +1196,38 @@ function openPhotoGalleryModal(item) {
   const thumbStrip = $('#photo-gallery-thumbnails');
   if (!imgContainer || !thumbStrip) return;
 
+  // Real-time recovery from baseline to avoid any image loss or corruption
+  const defaultItem = INITIAL_DATA.items.find(d => {
+    if (d.id === item.id) return true;
+    if (d.title && item.title) {
+      const t1 = d.title.toLowerCase().trim();
+      const t2 = item.title.toLowerCase().trim();
+      if (t1 === t2) return true;
+      if (t1.includes('cosegg') && t2.includes('cosegg')) return true;
+      if (t1.includes('utre') && t2.includes('utre')) return true;
+      if (t1.includes('saynid') && t2.includes('saynid')) return true;
+      if (t1.includes('nonandnon') && t2.includes('nonandnon')) return true;
+    }
+    return false;
+  });
+  if (defaultItem) {
+    const isBrandPhoto = (item.category && (
+      item.category.toUpperCase().includes('PHOTO') ||
+      item.category.toUpperCase().includes('SAYNID') ||
+      item.category.toUpperCase().includes('COSEGG') ||
+      item.category.toUpperCase().includes('NONANDNON') ||
+      item.category.toUpperCase().includes('UTRE')
+    )) || (defaultItem.category && defaultItem.category.toUpperCase().includes('PHOTO'));
+    
+    const hasValidImages = item.images && item.images.length > 0 && item.images.every(img => img && (img.startsWith('http') || img.startsWith('data:')));
+    if (!hasValidImages || (isBrandPhoto && defaultItem.images && item.images.length < defaultItem.images.length)) {
+      item.images = [...defaultItem.images];
+    }
+    if (!item.thumbnailUrl) {
+      item.thumbnailUrl = defaultItem.thumbnailUrl;
+    }
+  }
+
   // Compile image lists
   let imgList = [];
   if (item.images && item.images.length > 0) {
@@ -1049,7 +1256,7 @@ function openPhotoGalleryModal(item) {
 
   function renderSlide(idx) {
     imgContainer.innerHTML = `
-      <img src="${imgList[idx]}" class="max-w-full max-h-[60vh] md:max-h-[70vh] object-contain rounded-2xl mx-auto shadow-2xl border border-white/5 transition-opacity duration-300 opacity-0" id="photo-gallery-active-image">
+      <img src="${imgList[idx]}" class="max-w-full max-h-[60vh] md:max-h-[70vh] object-contain rounded-2xl mx-auto shadow-2xl border border-white/5 transition-opacity duration-300 opacity-0" id="photo-gallery-active-image" referrerpolicy="no-referrer">
     `;
     setTimeout(() => {
       const activeImg = $('#photo-gallery-active-image');
@@ -1073,7 +1280,7 @@ function openPhotoGalleryModal(item) {
   imgList.forEach((src, idx) => {
     const btn = document.createElement('button');
     btn.className = "w-14 h-14 rounded-lg overflow-hidden border border-white/10 opacity-40 hover:opacity-100 transition-all flex-shrink-0 cursor-pointer";
-    btn.innerHTML = `<img src="${src}" class="w-full h-full object-cover">`;
+    btn.innerHTML = `<img src="${src}" class="w-full h-full object-cover" referrerpolicy="no-referrer">`;
     btn.onclick = () => {
       activeIndex = idx;
       renderSlide(activeIndex);
@@ -1194,15 +1401,15 @@ function openCommerceModal(item) {
       <!-- Visual grid overview -->
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
         <div class="aspect-video rounded-xl bg-slate-900 border border-white/5 overflow-hidden relative group">
-          <img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?q=80&w=600" class="w-full h-full object-cover opacity-80 group-hover:scale-105 transition-transform duration-500">
+          <img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?q=80&w=600" class="w-full h-full object-cover opacity-80 group-hover:scale-105 transition-transform duration-500" referrerpolicy="no-referrer">
           <div class="absolute bottom-4 left-4 font-mono text-[9px] font-bold text-violet-400">01 / LIVE BROADCAST</div>
         </div>
         <div class="aspect-video rounded-xl bg-slate-900 border border-white/5 overflow-hidden relative group">
-          <img src="https://images.unsplash.com/photo-1460881680858-30d872d5b530?q=80&w=600" class="w-full h-full object-cover opacity-80 group-hover:scale-105 transition-transform duration-500">
+          <img src="https://images.unsplash.com/photo-1460881680858-30d872d5b530?q=80&w=600" class="w-full h-full object-cover opacity-80 group-hover:scale-105 transition-transform duration-500" referrerpolicy="no-referrer">
           <div class="absolute bottom-4 left-4 font-mono text-[9px] font-bold text-violet-400">02 / SWITCHER & SIGNAL</div>
         </div>
         <div class="aspect-video rounded-xl bg-slate-900 border border-white/5 overflow-hidden relative group">
-          <img src="https://images.unsplash.com/photo-1478737270239-2f02b77fc618?q=80&w=600" class="w-full h-full object-cover opacity-80 group-hover:scale-105 transition-transform duration-500">
+          <img src="https://images.unsplash.com/photo-1478737270239-2f02b77fc618?q=80&w=600" class="w-full h-full object-cover opacity-80 group-hover:scale-105 transition-transform duration-500" referrerpolicy="no-referrer">
           <div class="absolute bottom-4 left-4 font-mono text-[9px] font-bold text-violet-400">03 / LIVE SOUND</div>
         </div>
       </div>
