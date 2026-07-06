@@ -1,0 +1,182 @@
+/**
+ * @license
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+import { PortfolioData } from "./types";
+
+export const INITIAL_DATA: PortfolioData = {
+  name: "전승문",
+  role: "JEON SEUNG MOON",
+  heroImage: "https://images.unsplash.com/photo-1594909122845-11baa439b7bf?auto=format&fit=crop&q=80&w=2000",
+  aboutHeadline: "프레임이 완성되어 가는 과정을 즐기는 사람",
+  about: "다양한 브랜드 및 콘텐츠 촬영 경험을 바탕으로 사고유연한 행등력으로 안정적인 촬영 및 편집과 빠른 현장 대응을 통해 팀의 제작 완성도를 높이는 육각형의 일원으로 성장하는 것이 목표입니다. 다양한 브랜드 및 콘텐츠 촬영 경험을 바탕으로 사고유연한 행동으로 업무를 수행해왔습니다.\n\n영상 업무를 위해 필요한 능력이라면 끊임없는 관찰과 배움으로 성장을 욕심내는 전승문입니다.",
+  goal: "다양한 환경에서도 안정적인 촬영 및 편집과 빠른 현장 대응을 통해 팀의 제작 완성도를 높이는 육각형의 일원으로 성장하는 것이 목표입니다.",
+  contact: {
+    email: "hollegate@naver.com",
+    phone: "010-6550-8891",
+  },
+  items: [
+    // SONY a7c2
+    { id: "sony1", title: "Sony | Alpha Universe (Korea)_part.1", description: "📷원핸드 컴팩트 풀프레임 A7C2", videoUrl: "https://www.youtube.com/embed/7IvbdR4uoXY", category: "SONY", order: 0, role: "촬영 현장 진행 총괄 보조 및 B캠 촬영 담당", group: "Sony | Alpha Universe (Korea)_part.1" },
+    { id: "sony2", title: "Sony | Alpha Universe (Korea)_part.1", description: "📷원핸드 컴팩트 풀프레임 A7C2 ｜7 Stop", videoUrl: "https://www.youtube.com/embed/nHrcGvIHjhE", category: "SONY", order: 1, role: "촬영 현장 진행 총괄 보조 및 B캠 촬영 담당", group: "Sony | Alpha Universe (Korea)_part.1" },
+    { id: "sony3", title: "Sony | Alpha Universe (Korea)_part.1", description: "📷원핸드 컴팩트 풀프레임 A7C2｜SoftSkin", videoUrl: "https://youtu.be/GvDS4AaBgaQ?si=JdxvPyDN-ft38Mf8", category: "SONY", order: 2, role: "촬영 현장 진행 총괄 보조 및 B캠 촬영 담당", group: "Sony | Alpha Universe (Korea)_part.1" },
+    { id: "sony4", title: "Sony | Alpha Universe (Korea)_part.1", description: "📷원핸드 컴팩트 풀프레임 A7C2｜AI AF", videoUrl: "https://youtu.be/WVHBYRN-j7A?si=8YntkMM1yfA78Ut0", category: "SONY", order: 3, role: "촬영 현장 진행 총괄 보조 및 B캠 촬영 담당", group: "Sony | Alpha Universe (Korea)_part.1" },
+    { id: "sony5", title: "Sony | Alpha Universe (Korea)_part.1", description: "📷원핸드 컴팩트 풀프레임 A7C2｜Creative Look", videoUrl: "https://www.youtube.com/embed/FN6aFVg3gnQ", category: "SONY", order: 4, role: "촬영 현장 진행 총괄 보조 및 B캠 촬영 담당", group: "Sony | Alpha Universe (Korea)_part.1" },
+    { id: "sony6", title: "Sony | Alpha Universe (Korea)_part.2", description: "📷원핸드 컴팩트 풀프레임 A7C2｜AI로 누구나 쉽게, 완벽한 AF 📸", videoUrl: "https://www.youtube.com/embed/cA3pO5jSfYo", category: "SONY", order: 5, role: "촬영 현장 진행 총괄 보조 및 B캠 촬영 담당", group: "Sony | Alpha Universe (Korea)_part.2" },
+    { id: "sony7", title: "Sony | Alpha Universe (Korea)_part.2", description: "📷원핸드 컴팩트 풀프레임 A7C2｜화질은 선명하게, 피부는 부드럽게 📸", videoUrl: "https://www.youtube.com/embed/gelPrjDKRPE", category: "SONY", order: 6, role: "촬영 현장 진행 총괄 보조 및 B캠 촬영 담당", group: "Sony | Alpha Universe (Korea)_part.2" },
+    { id: "sony8", title: "Sony | Alpha Universe (Korea)_part.2", description: "📷원핸드 컴팩트 풀프레임 A7C2｜누구나 쉽게 감성 사진과 영상을 📸", videoUrl: "https://www.youtube.com/embed/AzGvhs8xGoc", category: "SONY", order: 7, role: "촬영 현장 진행 총괄 보조 및 B캠 촬영 담당", group: "Sony | Alpha Universe (Korea)_part.2" },
+    { id: "sony9", title: "Sony | Alpha Universe (Korea)_part.2", description: "📷원핸드 컴팩트 풀프레임 A7C2｜초심자도 흔들리지 않는 사진과 영상 📸", videoUrl: "https://www.youtube.com/embed/qDaxTS9H6j4", category: "SONY", order: 8, role: "촬영 현장 진행 총괄 보조 및 B캠 촬영 담당", group: "Sony | Alpha Universe (Korea)_part.2" },
+    { id: "sony10", title: "Sony | Alpha Universe (Korea)_part.2", description: "📷원핸드 컴팩트 풀프레임 A7C2｜동화 같은 겨울 여행 Shot on A7C2 📸", videoUrl: "https://www.youtube.com/embed/FG-ObNEz9hs", category: "SONY", order: 9, role: "촬영 현장 진행 총괄 보조 및 B캠 촬영 담당", group: "Sony | Alpha Universe (Korea)_part.2" },
+
+    // BRAND AD / Instagram
+    { id: "flovit1", title: "Flovit 플로빗", description: "플로빗(Flovit) 멀티비타민 이뮨샷 바이럴 필름 with 성해은 🩵", videoUrl: "https://www.youtube.com/embed/c5ljpzFU2v4", category: "BRAND AD", order: 10, role: "조명팀 1st | 조명 세팅 및 현장 운영 보조", group: "Flovit" },
+    { id: "flovit2", title: "Flovit 메이킹", description: "[성해은×플로빗(Flovit) 메이킹 필름 대공개 🩵]", videoUrl: "https://www.youtube.com/embed/lhaSxP41SkM", category: "BRAND AD", order: 11, role: "조명팀 1st | 조명 세팅 및 현장 운영 보조", group: "Flovit" },
+    // BRAND PHOTO (Reclassified from BRAND AD)
+    { 
+      id: "saynid1", 
+      title: "SAYNID", 
+      description: "SAYNID 브랜드 홍보 사진 촬영", 
+      videoUrl: "https://www.instagram.com/p/C3P3S6Sy8W9/", 
+      category: "BRAND PHOTO", 
+      order: 12, 
+      thumbnailUrl: "https://images.unsplash.com/photo-1549463599-231a4773822f?q=90&w=2000", // Minimalist look for CI placeholder
+      role: "현장 운영 및 촬영 진행 보조",
+      images: [
+        "https://images.unsplash.com/photo-1441986300917-64674bd600d8?q=90&w=2000",
+        "https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?q=90&w=2000",
+        "https://images.unsplash.com/photo-1490481651871-ab68de25d43d?q=90&w=2000"
+      ]
+    },
+    { 
+      id: "cosegg1", 
+      title: "COSEGG", 
+      description: "COSEGG 오피셜 브랜드 룩북 촬영", 
+      videoUrl: "https://www.instagram.com/cosegg_official/", 
+      category: "BRAND PHOTO", 
+      order: 13, 
+      thumbnailUrl: "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?q=90&w=2000", // Minimalist look for CI placeholder
+      role: "현장 운영 및 촬영 진행 보조",
+      images: [
+        "https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?q=90&w=2000",
+        "https://images.unsplash.com/photo-1441986300917-64674bd600d8?q=90&w=2000",
+        "https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?q=90&w=2000"
+      ]
+    },
+    { 
+      id: "nonandnon1", 
+      title: "NONANDNON", 
+      description: "NONANDNON", 
+      videoUrl: "https://www.instagram.com/nonandnon_official/", 
+      category: "BRAND PHOTO", 
+      order: 14, 
+      thumbnailUrl: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?q=90&w=2000", // Minimalist look for CI placeholder
+      role: "현장 운영 및 촬영 진행 보조",
+      images: [
+        "https://images.unsplash.com/photo-1523275335684-37898b6baf30?q=90&w=2000",
+        "https://images.unsplash.com/photo-1512436991641-6745cdb1723f?q=90&w=2000",
+        "https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?q=90&w=2000"
+      ]
+    },
+    { 
+      id: "utre1", 
+      title: "UTRE", 
+      description: "UTRE", 
+      videoUrl: "https://www.instagram.com/nonandnon_official/", 
+      category: "BRAND PHOTO", 
+      order: 15, 
+      thumbnailUrl: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?q=90&w=2000", // Minimalist look for CI placeholder
+      role: "현장 운영 및 촬영 진행 보조",
+      images: [
+        "https://images.unsplash.com/photo-1523275335684-37898b6baf30?q=90&w=2000",
+        "https://images.unsplash.com/photo-1512436991641-6745cdb1723f?q=90&w=2000",
+        "https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?q=90&w=2000"
+      ]
+      
+    },
+
+    // CONTENTS
+    { id: "faker1", title: "하이커 그라운드", description: "페이커 팔로우캠 비하인드", videoUrl: "https://www.youtube.com/embed/tMXbaOpHX8E", category: "CONTENTS", order: 16, role: "페이커 전담 팔로우B캠 촬영" },
+    { id: "dive1", title: "DIVE STUDIO [ph-1]", description: "Who’s the REAL pH-1 FAN? | FAN or FAKER", videoUrl: "https://www.youtube.com/embed/ufaYErdFEAc", category: "CONTENTS", order: 17, role: "스튜디오 멀티캠 촬영 및 조명 보조 역할" },
+    { id: "dive2", title: "DIVE STUDIO [ph-1]", description: "pH-1 VS. 5 Kids (ENG SUB)", videoUrl: "https://www.youtube.com/embed/5s71fqQd3cs", category: "CONTENTS", order: 18, role: "스튜디오 멀티캠 촬영 및 조명 보조 역할" },
+    { id: "racer1", title: "폐차레이서 S2", description: "아반떼N에 1억 쓴 여자ㅣ3화", videoUrl: "https://www.youtube.com/embed/bSQ2cj3v9LE", category: "CONTENTS", order: 19, role: "현장 멀티캠 오퍼레이터 및 팔로우캠 촬영" },
+    { id: "racer2", title: "폐차레이서 S2", description: "내가 망할수록 재밌지?ㅣ4화", videoUrl: "https://www.youtube.com/embed/_LD1WaS9q90", category: "CONTENTS", order: 20, role: "현장 멀티캠 오퍼레이터 및 팔로우캠 촬영" },
+    { id: "racer3", title: "폐차레이서 S2", description: "결승 앞두고 흥분해버린 아반떼 N 반파레이서", videoUrl: "https://www.youtube.com/embed/OWFUIeKc2Qc", category: "CONTENTS", order: 21, role: "현장 멀티캠 오퍼레이터 및 팔로우캠 촬영" },
+
+    // PUBLIC
+    { id: "jn1", title: "전남개발공사", description: "전남형 만원주택 홍보 영상", videoUrl: "https://www.youtube.com/embed/1PECJQea3os", category: "PUBLIC", order: 22, role: "메인 촬영 및 편집" },
+    { id: "jn2", title: "전남개발공사", description: "전남에 숨겨진 보물을 찾아서", videoUrl: "https://www.youtube.com/embed/yuwbtGRnVyU", category: "PUBLIC", order: 23, role: "메인 촬영 및 편집" },
+    { id: "jn3", title: "전남 Vlog", description: "Vlog#1. 오늘도 출근합니다!", videoUrl: "https://www.youtube.com/embed/66Uj-IQx-ZY", category: "PUBLIC", order: 24, role: "편집 기획" },
+    { id: "jn4", title: "전남개발공사", description: "신입사원의 안전감사실 생활 A to Z", videoUrl: "https://www.youtube.com/embed/j_kYVdWk8pE", category: "PUBLIC", order: 25, role: "편집 기획" },
+ 
+    // MEDICAL / BEAUTY
+    { id: "med1", title: "강남 병원 바이럴", description: "[GANGNAM MEDI SCENE 2] EP.2-1 Kris tries K-Oriental Medicine", videoUrl: "https://www.youtube.com/embed/bN-8kONUR6s", category: "MEDICAL", order: 27, role: "팔로우캠 촬영 및 촬영 진행 총괄 보조" },
+    { id: "med2", title: "강남 병원 바이럴", description: "[GANGNAM MEDI SCENE 2] EP.3 Head Spa ASMR @LEE MOON WON medical clinic", videoUrl: "https://www.youtube.com/embed/qBumQr9VA5Y", category: "MEDICAL", order: 28, role: "팔로우캠 촬영 및 촬영 진행 총괄 보조" },
+
+    // ART / OTHERS
+    { id: "legacy1", title: "Short Film [The Legacy]", description: "영상 모임 활동 프로젝트", videoUrl: "https://www.youtube.com/embed/zS17wYzX4Vs", category: "ART", order: 32, role: "콘텐츠 기획·연출 및 촬영·미술 담당" },
+    { id: "legacy2", title: "Behind the Scene - Short Film [The Legacy]", description: "영상 모임 활동 프로젝트", videoUrl: "https://www.youtube.com/embed/C73P0YB0L50", category: "ART", order: 33, role: "콘텐츠 기획·연출 및 촬영·미술 담당" },
+    { id: "summer1", title: "Short film - [The Summer]", description: "영상 모임 활동 프로젝트", videoUrl: "", category: "ART", order: 34, role: "공동 촬영 및 연출" },
+    { id: "gapyeong1", title: "Short film - [illusion]", description: "로케이션 및 영상 제작 협업", videoUrl: "", category: "ART", order: 36, role: "테크니컬 디렉터" },
+    { id: "jeongeup1", title: "정읍 공모전", description: "다시 만나고 싶은 정읍 ⎮ 관광 홍보 ⎮ 장려상", videoUrl: "https://www.youtube.com/embed/d-aWJMqK9RQ", category: "ART", order: 37, role: "드론 촬영 및 메인 촬영" },
+    { id: "live1", title: "라이브커머스", description: "현장을 실시간으로 밀착 중계하고 방송 사고 없는 완벽한 원스톱 라이브 송출 솔루션을 총괄 제작했습니다. 멀티캠 구도 설계부터 실시간 크로마키 합성, 고품질 오디오 엔지니어링까지 최고 수준의 현장 기술을 지원합니다.", videoUrl: "", category: "COMMERCE", order: 38, role: "콘텐츠 기획·연출 및 촬영·미술 담당" }
+  ],
+  experiences: [
+    {
+      id: "exp1",
+      period: "Main Experience",
+      title: "라이브커머스 & 브랜드 광고 & 콘텐츠 기획 촬영",
+      description: "라이브커머스, 브랜드 광고, 유튜브 콘텐츠 촬영 및 편집 수행"
+    },
+    {
+      id: "exp2",
+      period: "Technical Skill",
+      title: "현장 최적화 촬영 역량",
+      description: "시스템 제어 및 현장 운영 관리 총괄"
+    },
+    {
+      id: "exp3",
+      period: "Camera",
+      title: "장비 경험",
+      description: "- SONY BURANO\n- SONY FX9\n- SONY FX3\n- SONY A7S3\n- SONY A7C2\n- Ozmo pocket 3"
+    },
+    {
+      id: "exp4",
+      period: "Program",
+      title: "보유 기술",
+      description: "- Photoshop\n- Illustrator\n- Lightroom\n- Premiere Pro\n- After Effects"
+    },
+  ],
+  btsImages: [
+    {
+      id: "bts1",
+      url: "https://images.unsplash.com/photo-1492724441997-5dc865305da7?q=80&w=2070",
+      caption: "On set filming",
+    },
+  ],
+  categoryTitles: {
+    'SONY': 'SONY',
+    'Flovit': 'Flovit',
+    'BRAND PHOTO': 'PHOTO',
+    'CONTENTS': 'CONTENTS',
+    'PUBLIC': 'PUBLIC',
+    'MEDICAL': 'MEDICAL',
+    'ART': 'ART',
+    'COMMERCE': 'LIVE COMMERCE'
+  },
+  groupCovers: {
+    'Sony | Alpha Universe (Korea)_part.2 a7c2 [제주]': 'https://images.unsplash.com/photo-1516035069371-29a1b244cc32?q=90&w=2000',
+    'Sony | Alpha Universe (Korea)_part.2': 'https://images.unsplash.com/photo-1542038784456-1ea8e935640e?q=90&w=2000',
+    'Flovit': 'https://images.unsplash.com/photo-1550133730-695473e544be?q=90&w=2000'
+  },
+  groupTitles: {
+    'Sony | Alpha Universe (Korea)_part.2 a7c2 [제주]': 'Sony | Alpha Universe (Korea)_part.2 a7c2 | Alpha Universe [JEJU]',
+    'Sony | Alpha Universe (Korea)_part.2': 'Sony | Alpha Universe (Korea)_part.2 a7c2 | Alpha Universe [DAEGWALLYEONG]',
+    'Flovit': 'Flovit Series'
+  },
+  sectionTitles: {
+    works: 'Activity History',
+    experience: 'Experience Journey',
+    contactHeadline: "다음 프레임의 과정을 함께하고 싶습니다."
+  }
+};
