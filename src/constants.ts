@@ -8,20 +8,20 @@ import { PortfolioData } from "./types";
 export const INITIAL_DATA: PortfolioData = {
   name: "전승문",
   role: "JEON SEUNG MOON",
-  heroImage: "https://i.ibb.co/Rp91bRLL/image.png",
+  heroImage: "https://i.ibb.co/GjJy90q/image.png",
   aboutHeadline: "프레임이 완성되어 가는 과정을 즐기는 사람",
-  about: "다양한 브랜드 및 콘텐츠 촬영 경험을 바탕으로 사고유연한 행등력으로 안정적인 촬영 및 편집과 빠른 현장 대응을 통해 팀의 제작 완성도를 높이는 육각형의 일원으로 성장하는 것이 목표입니다. 다양한 브랜드 및 콘텐츠 촬영 경험을 바탕으로 사고유연한 행동으로 업무를 수행해왔습니다.\n\n영상 업무를 위해 필요한 능력이라면 끊임없는 관찰과 배움으로 성장을 욕심내는 전승문입니다.",
+  about: "다양한 브랜드 및 콘텐츠 촬영 경험을 바탕으로 사고유연한 행동력으로 안정적인 촬영 및 편집과 빠른 현장 대응을 통해 팀의 제작 완성도를 높이는 육각형의 일원으로 성장하는 것이 목표입니다. 다양한 브랜드 및 콘텐츠 촬영 경험을 바탕으로 사고유연한 행동으로 업무를 수행해왔습니다.\n\n영상 업무를 위해 필요한 능력이라면 끊임없는 관찰과 배움으로 성장을 욕심내는 전승문입니다.",
   goal: "다양한 환경에서도 안정적인 촬영 및 편집과 빠른 현장 대응을 통해 팀의 제작 완성도를 높이는 육각형의 일원으로 성장하는 것이 목표입니다.",
   contact: {
     email: "hollegate@naver.com",
-    phone: "010-6550-8891",
+    phone: "010-6550-8891"
   },
   items: [
     // SONY a7c2
     { id: "sony1", title: "Sony | Alpha Universe (Korea)_part.1", description: "📷원핸드 컴팩트 풀프레임 A7C2", videoUrl: "https://www.youtube.com/embed/7IvbdR4uoXY", category: "SONY", order: 0, role: "촬영 현장 진행 총괄 보조 및 B캠 촬영 담당", group: "Sony | Alpha Universe (Korea)_part.1" },
     { id: "sony2", title: "Sony | Alpha Universe (Korea)_part.1", description: "📷원핸드 컴팩트 풀프레임 A7C2 ｜7 Stop", videoUrl: "https://www.youtube.com/embed/nHrcGvIHjhE", category: "SONY", order: 1, role: "촬영 현장 진행 총괄 보조 및 B캠 촬영 담당", group: "Sony | Alpha Universe (Korea)_part.1" },
-    { id: "sony3", title: "Sony | Alpha Universe (Korea)_part.1", description: "📷원핸드 컴팩트 풀프레임 A7C2｜SoftSkin", videoUrl: "https://youtu.be/GvDS4AaBgaQ?si=JdxvPyDN-ft38Mf8", category: "SONY", order: 2, role: "촬영 현장 진행 총괄 보조 및 B캠 촬영 담당", group: "Sony | Alpha Universe (Korea)_part.1" },
-    { id: "sony4", title: "Sony | Alpha Universe (Korea)_part.1", description: "📷원핸드 컴팩트 풀프레임 A7C2｜AI AF", videoUrl: "https://youtu.be/WVHBYRN-j7A?si=8YntkMM1yfA78Ut0", category: "SONY", order: 3, role: "촬영 현장 진행 총괄 보조 및 B캠 촬영 담당", group: "Sony | Alpha Universe (Korea)_part.1" },
+    { id: "sony3", title: "Sony | Alpha Universe (Korea)_part.1", description: "📷원핸드 컴팩트 풀프레임 A7C2｜SoftSkin", videoUrl: "https://youtu.be/GvDS4AaBgaQ", category: "SONY", order: 2, role: "촬영 현장 진행 총괄 보조 및 B캠 촬영 담당", group: "Sony | Alpha Universe (Korea)_part.1" },
+    { id: "sony4", title: "Sony | Alpha Universe (Korea)_part.1", description: "📷원핸드 컴팩트 풀프레임 A7C2｜AI AF", videoUrl: "https://youtu.be/WVHBYRN-j7A", category: "SONY", order: 3, role: "촬영 현장 진행 총괄 보조 및 B캠 촬영 담당", group: "Sony | Alpha Universe (Korea)_part.1" },
     { id: "sony5", title: "Sony | Alpha Universe (Korea)_part.1", description: "📷원핸드 컴팩트 풀프레임 A7C2｜Creative Look", videoUrl: "https://www.youtube.com/embed/FN6aFVg3gnQ", category: "SONY", order: 4, role: "촬영 현장 진행 총괄 보조 및 B캠 촬영 담당", group: "Sony | Alpha Universe (Korea)_part.1" },
     { id: "sony6", title: "Sony | Alpha Universe (Korea)_part.2", description: "📷원핸드 컴팩트 풀프레임 A7C2｜AI로 누구나 쉽게, 완벽한 AF 📸", videoUrl: "https://www.youtube.com/embed/cA3pO5jSfYo", category: "SONY", order: 5, role: "촬영 현장 진행 총괄 보조 및 B캠 촬영 담당", group: "Sony | Alpha Universe (Korea)_part.2" },
     { id: "sony7", title: "Sony | Alpha Universe (Korea)_part.2", description: "📷원핸드 컴팩트 풀프레임 A7C2｜화질은 선명하게, 피부는 부드럽게 📸", videoUrl: "https://www.youtube.com/embed/gelPrjDKRPE", category: "SONY", order: 6, role: "촬영 현장 진행 총괄 보조 및 B캠 촬영 담당", group: "Sony | Alpha Universe (Korea)_part.2" },
@@ -32,67 +32,98 @@ export const INITIAL_DATA: PortfolioData = {
     // BRAND AD / Instagram
     { id: "flovit1", title: "Flovit 플로빗", description: "플로빗(Flovit) 멀티비타민 이뮨샷 바이럴 필름 with 성해은 🩵", videoUrl: "https://www.youtube.com/embed/c5ljpzFU2v4", category: "BRAND AD", order: 10, role: "조명팀 1st | 조명 세팅 및 현장 운영 보조", group: "Flovit" },
     { id: "flovit2", title: "Flovit 메이킹", description: "[성해은×플로빗(Flovit) 메이킹 필름 대공개 🩵]", videoUrl: "https://www.youtube.com/embed/lhaSxP41SkM", category: "BRAND AD", order: 11, role: "조명팀 1st | 조명 세팅 및 현장 운영 보조", group: "Flovit" },
-    // BRAND PHOTO (Reclassified from BRAND AD)
+
+    // BRAND PHOTO
     { 
       id: "saynid1", 
       title: "SAYNID", 
-      description: "SAYNID 브랜드 홍보 사진 촬영", 
-      videoUrl: "https://www.instagram.com/p/C3P3S6Sy8W9/", 
+      description: "", 
+      videoUrl: "", 
       category: "BRAND PHOTO", 
       order: 12, 
-      thumbnailUrl: "https://images.unsplash.com/photo-1549463599-231a4773822f?q=90&w=2000", // Minimalist look for CI placeholder
+      thumbnailUrl: "https://i.ibb.co/hJHK8KSw/SAYNID-Ci-1-1.png",
       role: "현장 운영 및 촬영 진행 보조",
       images: [
-        "https://images.unsplash.com/photo-1441986300917-64674bd600d8?q=90&w=2000",
-        "https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?q=90&w=2000",
-        "https://images.unsplash.com/photo-1490481651871-ab68de25d43d?q=90&w=2000"
+        "https://i.ibb.co/tPzsNsGj/13.jpg",
+        "https://i.ibb.co/BmNnWN8/12.jpg",
+        "https://i.ibb.co/0VCXhM1c/11.jpg",
+        "https://i.ibb.co/7NjQ3cg0/10.jpg",
+        "https://i.ibb.co/yFb3Sd8w/9.jpg",
+        "https://i.ibb.co/TJ9K0q1/8.jpg",
+        "https://i.ibb.co/ppMgSKc/7.jpg",
+        "https://i.ibb.co/S4j8CkN9/6.jpg",
+        "https://i.ibb.co/qMmWqWK4/5.jpg",
+        "https://i.ibb.co/zVJ9bF73/4.jpg",
+        "https://i.ibb.co/QjFtQxF6/3.jpg",
+        "https://i.ibb.co/RT8ptDq9/2.jpg",
+        "https://i.ibb.co/84DpmPhJ/1.jpg"
       ]
     },
     { 
       id: "cosegg1", 
       title: "COSEGG", 
-      description: "COSEGG 오피셜 브랜드 룩북 촬영", 
-      videoUrl: "https://www.instagram.com/cosegg_official/", 
+      description: "", 
+      videoUrl: "", 
       category: "BRAND PHOTO", 
       order: 13, 
-      thumbnailUrl: "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?q=90&w=2000", // Minimalist look for CI placeholder
+      thumbnailUrl: "https://i.ibb.co/7xwnD979/cosegg-Ci-1-1.png",
       role: "현장 운영 및 촬영 진행 보조",
       images: [
-        "https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?q=90&w=2000",
-        "https://images.unsplash.com/photo-1441986300917-64674bd600d8?q=90&w=2000",
-        "https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?q=90&w=2000"
+        "https://i.ibb.co/DgzQQ6tV/3.jpg",
+        "https://i.ibb.co/TDDcSNYb/4.jpg",
+        "https://i.ibb.co/m5zs240N/2.jpg",
+        "https://i.ibb.co/8wP1mjd/1.jpg"
       ]
     },
     { 
       id: "nonandnon1", 
       title: "NONANDNON", 
-      description: "NONANDNON", 
-      videoUrl: "https://www.instagram.com/nonandnon_official/", 
+      description: "", 
+      videoUrl: "", 
       category: "BRAND PHOTO", 
       order: 14, 
-      thumbnailUrl: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?q=90&w=2000", // Minimalist look for CI placeholder
+      thumbnailUrl: "https://i.ibb.co/hJL3RKDn/NONANDNON-Ci-1-1.png",
       role: "현장 운영 및 촬영 진행 보조",
       images: [
-        "https://images.unsplash.com/photo-1523275335684-37898b6baf30?q=90&w=2000",
-        "https://images.unsplash.com/photo-1512436991641-6745cdb1723f?q=90&w=2000",
-        "https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?q=90&w=2000"
+        "https://i.ibb.co/tTcfrPQc/1.jpg",
+        "https://i.ibb.co/LDQW4CFz/2.jpg",
+        "https://i.ibb.co/JW52MMT2/3.jpg",
+        "https://i.ibb.co/3yNChcfQ/4.jpg",
+        "https://i.ibb.co/v6dK3KWy/5.jpg",
+        "https://i.ibb.co/DPLLjhf6/6.jpg",
+        "https://i.ibb.co/0j3WDkBk/7.jpg",
+        "https://i.ibb.co/DPTHFwGr/8.jpg",
+        "https://i.ibb.co/rR2qYcnX/9.jpg",
+        "https://i.ibb.co/7x5NVtYC/10.jpg",
+        "https://i.ibb.co/C3GRC10J/11.jpg",
+        "https://i.ibb.co/FkyrqXh9/12.jpg",
+        "https://i.ibb.co/4RX9YSyr/13.jpg"
       ]
     },
     { 
       id: "utre1", 
-      title: "UTRE", 
-      description: "UTRE", 
-      videoUrl: "https://www.instagram.com/nonandnon_official/", 
+      title: "Utre", 
+      description: "", 
+      videoUrl: "", 
       category: "BRAND PHOTO", 
       order: 15, 
-      thumbnailUrl: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?q=90&w=2000", // Minimalist look for CI placeholder
+      thumbnailUrl: "https://i.ibb.co/MkBdypPk/6.jpg",
       role: "현장 운영 및 촬영 진행 보조",
       images: [
-        "https://images.unsplash.com/photo-1523275335684-37898b6baf30?q=90&w=2000",
-        "https://images.unsplash.com/photo-1512436991641-6745cdb1723f?q=90&w=2000",
-        "https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?q=90&w=2000"
+        "https://i.ibb.co/Q3NGfchh/15.jpg",
+        "https://i.ibb.co/xtMP2Zm4/14.jpg",
+        "https://i.ibb.co/DPY9xDMx/13.jpg",
+        "https://i.ibb.co/r2PXX8YX/11.jpg",
+        "https://i.ibb.co/39SpqV6z/10.jpg",
+        "https://i.ibb.co/rKnf8Wc5/9.jpg",
+        "https://i.ibb.co/6RTdgsKC/8.jpg",
+        "https://i.ibb.co/qM0dP7dD/7.jpg",
+        "https://i.ibb.co/60c8fdMG/1.jpg",
+        "https://i.ibb.co/JwsQBTj7/5.jpg",
+        "https://i.ibb.co/1GTY9jvB/4.jpg",
+        "https://i.ibb.co/8hQv2rP/3.jpg",
+        "https://i.ibb.co/Wht2Zx1/2.jpg"
       ]
-      
     },
 
     // CONTENTS
@@ -145,14 +176,14 @@ export const INITIAL_DATA: PortfolioData = {
       period: "Program",
       title: "보유 기술",
       description: "- Photoshop\n- Illustrator\n- Lightroom\n- Premiere Pro\n- After Effects"
-    },
+    }
   ],
   btsImages: [
     {
       id: "bts1",
       url: "https://images.unsplash.com/photo-1492724441997-5dc865305da7?q=80&w=2070",
-      caption: "On set filming",
-    },
+      caption: "On set filming"
+    }
   ],
   categoryTitles: {
     'SONY': 'SONY',
@@ -313,7 +344,7 @@ export const INITIAL_DATA: PortfolioData = {
       color: "text-white"
     },
     aboutDescription: {
-      text: "다양한 브랜드 및 콘텐츠 촬영 경험을 바탕으로 사고유연한 행등력으로 안정적인 촬영 및 편집과 빠른 현장 대응을 통해 팀의 제작 완성도를 높이는 육각형의 일원으로 성장하는 것이 목표입니다. 다양한 브랜드 및 콘텐츠 촬영 경험을 바탕으로 사고유연한 행동으로 업무를 수행해왔습니다.\n\n영상 업무를 위해 필요한 능력이라면 끊임없는 관찰과 배움으로 성장을 욕심내는 전승문입니다.",
+      text: "다양한 브랜드 및 콘텐츠 촬영 경험을 바탕으로 사고유연한 행동력으로 안정적인 촬영 및 편집과 빠른 현장 대응을 통해 팀의 제작 완성도를 높이는 육각형의 일원으로 성장하는 것이 목표입니다. 다양한 브랜드 및 콘텐츠 촬영 경험을 바탕으로 사고유연한 행동으로 업무를 수행해왔습니다.\n\n영상 업무를 위해 필요한 능력이라면 끊임없는 관찰과 배움으로 성장을 욕심내는 전승문입니다.",
       fontSize: "text-lg md:text-xl",
       tracking: "tracking-normal",
       align: "text-left",

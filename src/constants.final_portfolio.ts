@@ -1,7 +1,7 @@
 export const INITIAL_DATA = {
   name: "전승문",
   role: "JEON SEUNG MOON",
-  heroImage: "https://i.ibb.co/Rp91bRLL/image.png",
+  heroImage: "https://i.ibb.co/GjJy90q/image.png",
   aboutHeadline: "프레임이 완성되어 가는 과정을 즐기는 사람",
   about: "다양한 브랜드 및 콘텐츠 촬영 경험을 바탕으로 사고유연한 행동력으로 안정적인 촬영 및 편집과 빠른 현장 대응을 통해 팀의 제작 완성도를 높이는 육각형의 일원으로 성장하는 것이 목표입니다. 다양한 브랜드 및 콘텐츠 촬영 경험을 바탕으로 사고유연한 행동으로 업무를 수행해왔습니다.\n\n영상 업무를 위해 필요한 능력이라면 끊임없는 관찰과 배움으로 성장을 욕심내는 전승문입니다.",
   goal: "다양한 환경에서도 안정적인 촬영 및 편집과 빠른 현장 대응을 통해 팀의 제작 완성도를 높이는 육각형의 일원으로 성장하는 것이 목표입니다.",

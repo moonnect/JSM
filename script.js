@@ -1,4 +1,420 @@
-import { INITIAL_DATA } from './constants.js';
+const INITIAL_DATA = {
+  name: "전승문",
+  role: "JEON SEUNG MOON",
+  heroImage: "https://i.ibb.co/GjJy90q/image.png",
+  aboutHeadline: "프레임이 완성되어 가는 과정을 즐기는 사람",
+  about: "다양한 브랜드 및 콘텐츠 촬영 경험을 바탕으로 사고유연한 행동력으로 안정적인 촬영 및 편집과 빠른 현장 대응을 통해 팀의 제작 완성도를 높이는 육각형의 일원으로 성장하는 것이 목표입니다. 다양한 브랜드 및 콘텐츠 촬영 경험을 바탕으로 사고유연한 행동으로 업무를 수행해왔습니다.\n\n영상 업무를 위해 필요한 능력이라면 끊임없는 관찰과 배움으로 성장을 욕심내는 전승문입니다.",
+  goal: "다양한 환경에서도 안정적인 촬영 및 편집과 빠른 현장 대응을 통해 팀의 제작 완성도를 높이는 육각형의 일원으로 성장하는 것이 목표입니다.",
+  contact: {
+    email: "hollegate@naver.com",
+    phone: "010-6550-8891"
+  },
+  items: [
+    // SONY a7c2
+    { id: "sony1", title: "Sony | Alpha Universe (Korea)_part.1", description: "📷원핸드 컴팩트 풀프레임 A7C2", videoUrl: "https://www.youtube.com/embed/7IvbdR4uoXY", category: "SONY", order: 0, role: "촬영 현장 진행 총괄 보조 및 B캠 촬영 담당", group: "Sony | Alpha Universe (Korea)_part.1" },
+    { id: "sony2", title: "Sony | Alpha Universe (Korea)_part.1", description: "📷원핸드 컴팩트 풀프레임 A7C2 ｜7 Stop", videoUrl: "https://www.youtube.com/embed/nHrcGvIHjhE", category: "SONY", order: 1, role: "촬영 현장 진행 총괄 보조 및 B캠 촬영 담당", group: "Sony | Alpha Universe (Korea)_part.1" },
+    { id: "sony3", title: "Sony | Alpha Universe (Korea)_part.1", description: "📷원핸드 컴팩트 풀프레임 A7C2｜SoftSkin", videoUrl: "https://youtu.be/GvDS4AaBgaQ", category: "SONY", order: 2, role: "촬영 현장 진행 총괄 보조 및 B캠 촬영 담당", group: "Sony | Alpha Universe (Korea)_part.1" },
+    { id: "sony4", title: "Sony | Alpha Universe (Korea)_part.1", description: "📷원핸드 컴팩트 풀프레임 A7C2｜AI AF", videoUrl: "https://youtu.be/WVHBYRN-j7A", category: "SONY", order: 3, role: "촬영 현장 진행 총괄 보조 및 B캠 촬영 담당", group: "Sony | Alpha Universe (Korea)_part.1" },
+    { id: "sony5", title: "Sony | Alpha Universe (Korea)_part.1", description: "📷원핸드 컴팩트 풀프레임 A7C2｜Creative Look", videoUrl: "https://www.youtube.com/embed/FN6aFVg3gnQ", category: "SONY", order: 4, role: "촬영 현장 진행 총괄 보조 및 B캠 촬영 담당", group: "Sony | Alpha Universe (Korea)_part.1" },
+    { id: "sony6", title: "Sony | Alpha Universe (Korea)_part.2", description: "📷원핸드 컴팩트 풀프레임 A7C2｜AI로 누구나 쉽게, 완벽한 AF 📸", videoUrl: "https://www.youtube.com/embed/cA3pO5jSfYo", category: "SONY", order: 5, role: "촬영 현장 진행 총괄 보조 및 B캠 촬영 담당", group: "Sony | Alpha Universe (Korea)_part.2" },
+    { id: "sony7", title: "Sony | Alpha Universe (Korea)_part.2", description: "📷원핸드 컴팩트 풀프레임 A7C2｜화질은 선명하게, 피부는 부드럽게 📸", videoUrl: "https://www.youtube.com/embed/gelPrjDKRPE", category: "SONY", order: 6, role: "촬영 현장 진행 총괄 보조 및 B캠 촬영 담당", group: "Sony | Alpha Universe (Korea)_part.2" },
+    { id: "sony8", title: "Sony | Alpha Universe (Korea)_part.2", description: "📷원핸드 컴팩트 풀프레임 A7C2｜누구나 쉽게 감성 사진과 영상을 📸", videoUrl: "https://www.youtube.com/embed/AzGvhs8xGoc", category: "SONY", order: 7, role: "촬영 현장 진행 총괄 보조 및 B캠 촬영 담당", group: "Sony | Alpha Universe (Korea)_part.2" },
+    { id: "sony9", title: "Sony | Alpha Universe (Korea)_part.2", description: "📷원핸드 컴팩트 풀프레임 A7C2｜초심자도 흔들리지 않는 사진과 영상 📸", videoUrl: "https://www.youtube.com/embed/qDaxTS9H6j4", category: "SONY", order: 8, role: "촬영 현장 진행 총괄 보조 및 B캠 촬영 담당", group: "Sony | Alpha Universe (Korea)_part.2" },
+    { id: "sony10", title: "Sony | Alpha Universe (Korea)_part.2", description: "📷원핸드 컴팩트 풀프레임 A7C2｜동화 같은 겨울 여행 Shot on A7C2 📸", videoUrl: "https://www.youtube.com/embed/FG-ObNEz9hs", category: "SONY", order: 9, role: "촬영 현장 진행 총괄 보조 및 B캠 촬영 담당", group: "Sony | Alpha Universe (Korea)_part.2" },
+
+    // BRAND AD / Instagram
+    { id: "flovit1", title: "Flovit 플로빗", description: "플로빗(Flovit) 멀티비타민 이뮨샷 바이럴 필름 with 성해은 🩵", videoUrl: "https://www.youtube.com/embed/c5ljpzFU2v4", category: "BRAND AD", order: 10, role: "조명팀 1st | 조명 세팅 및 현장 운영 보조", group: "Flovit" },
+    { id: "flovit2", title: "Flovit 메이킹", description: "[성해은×플로빗(Flovit) 메이킹 필름 대공개 🩵]", videoUrl: "https://www.youtube.com/embed/lhaSxP41SkM", category: "BRAND AD", order: 11, role: "조명팀 1st | 조명 세팅 및 현장 운영 보조", group: "Flovit" },
+
+    // BRAND PHOTO
+    { 
+      id: "saynid1", 
+      title: "SAYNID", 
+      description: "SAYNID 브랜드 홍보 사진 촬영", 
+      videoUrl: "", 
+      category: "BRAND PHOTO", 
+      order: 12, 
+      thumbnailUrl: "https://i.ibb.co/hJHK8KSw/SAYNID-Ci-1-1.png",
+      role: "현장 운영 및 촬영 진행 보조",
+      images: [
+        "https://i.ibb.co/tPzsNsGj/13.jpg",
+        "https://i.ibb.co/BmNnWN8/12.jpg",
+        "https://i.ibb.co/0VCXhM1c/11.jpg",
+        "https://i.ibb.co/7NjQ3cg0/10.jpg",
+        "https://i.ibb.co/yFb3Sd8w/9.jpg",
+        "https://i.ibb.co/TJ9K0q1/8.jpg",
+        "https://i.ibb.co/ppMgSKc/7.jpg",
+        "https://i.ibb.co/S4j8CkN9/6.jpg",
+        "https://i.ibb.co/qMmWqWK4/5.jpg",
+        "https://i.ibb.co/zVJ9bF73/4.jpg",
+        "https://i.ibb.co/QjFtQxF6/3.jpg",
+        "https://i.ibb.co/RT8ptDq9/2.jpg",
+        "https://i.ibb.co/84DpmPhJ/1.jpg"
+      ]
+    },
+    { 
+      id: "cosegg1", 
+      title: "COSEGG", 
+      description: "COSEGG 오피셜 브랜드 룩북 촬영", 
+      videoUrl: "", 
+      category: "BRAND PHOTO", 
+      order: 13, 
+      thumbnailUrl: "https://i.ibb.co/7xwnD979/cosegg-Ci-1-1.png",
+      role: "현장 운영 및 촬영 진행 보조",
+      images: [
+        "https://i.ibb.co/DgzQQ6tV/3.jpg",
+        "https://i.ibb.co/TDDcSNYb/4.jpg",
+        "https://i.ibb.co/m5zs240N/2.jpg",
+        "https://i.ibb.co/8wP1mjd/1.jpg"
+      ]
+    },
+    { 
+      id: "nonandnon1", 
+      title: "NONANDNON", 
+      description: "NONANDNON 브랜드 오피셜 촬영", 
+      videoUrl: "", 
+      category: "BRAND PHOTO", 
+      order: 14, 
+      thumbnailUrl: "https://i.ibb.co/hJL3RKDn/NONANDNON-Ci-1-1.png",
+      role: "현장 운영 및 촬영 진행 보조",
+      images: [
+        "https://i.ibb.co/tTcfrPQc/1.jpg",
+        "https://i.ibb.co/LDQW4CFz/2.jpg",
+        "https://i.ibb.co/JW52MMT2/3.jpg",
+        "https://i.ibb.co/3yNChcfQ/4.jpg",
+        "https://i.ibb.co/v6dK3KWy/5.jpg",
+        "https://i.ibb.co/DPLLjhf6/6.jpg",
+        "https://i.ibb.co/0j3WDkBk/7.jpg",
+        "https://i.ibb.co/DPTHFwGr/8.jpg",
+        "https://i.ibb.co/rR2qYcnX/9.jpg",
+        "https://i.ibb.co/7x5NVtYC/10.jpg",
+        "https://i.ibb.co/C3GRC10J/11.jpg",
+        "https://i.ibb.co/FkyrqXh9/12.jpg",
+        "https://i.ibb.co/4RX9YSyr/13.jpg"
+      ]
+    },
+    { 
+      id: "utre1", 
+      title: "Utre", 
+      description: "Utre 가방 및 패션 매거진 홍보 촬영", 
+      videoUrl: "", 
+      category: "BRAND PHOTO", 
+      order: 15, 
+      thumbnailUrl: "https://i.ibb.co/MkBdypPk/6.jpg",
+      role: "현장 운영 및 촬영 진행 보조",
+      images: [
+        "https://i.ibb.co/Q3NGfchh/15.jpg",
+        "https://i.ibb.co/xtMP2Zm4/14.jpg",
+        "https://i.ibb.co/DPY9xDMx/13.jpg",
+        "https://i.ibb.co/C494gqP/12.jpg",
+        "https://i.ibb.co/r2PXX8YX/11.jpg",
+        "https://i.ibb.co/39SpqV6z/10.jpg",
+        "https://i.ibb.co/rKnf8Wc5/9.jpg",
+        "https://i.ibb.co/6RTdgsKC/8.jpg",
+        "https://i.ibb.co/qM0dP7dD/7.jpg",
+        "https://i.ibb.co/60c8fdMG/1.jpg",
+        "https://i.ibb.co/JwsQBTj7/5.jpg",
+        "https://i.ibb.co/1GTY9jvB/4.jpg",
+        "https://i.ibb.co/8hQv2rP/3.jpg",
+        "https://i.ibb.co/Wht2Zx1/2.jpg"
+      ]
+    },
+
+    // CONTENTS
+    { id: "faker1", title: "하이커 그라운드", description: "페이커 팔로우캠 비하인드", videoUrl: "https://www.youtube.com/embed/tMXbaOpHX8E", category: "CONTENTS", order: 16, role: "페이커 전담 팔로우B캠 촬영" },
+    { id: "dive1", title: "DIVE STUDIO [ph-1]", description: "Who’s the REAL pH-1 FAN? | FAN or FAKER", videoUrl: "https://www.youtube.com/embed/ufaYErdFEAc", category: "CONTENTS", order: 17, role: "스튜디오 멀티캠 촬영 및 조명 보조 역할" },
+    { id: "dive2", title: "DIVE STUDIO [ph-1]", description: "pH-1 VS. 5 Kids (ENG SUB)", videoUrl: "https://www.youtube.com/embed/5s71fqQd3cs", category: "CONTENTS", order: 18, role: "스튜디오 멀티캠 촬영 및 조명 보조 역할" },
+    { id: "racer1", title: "폐차레이서 S2", description: "아반떼N에 1억 쓴 여자ㅣ3화", videoUrl: "https://www.youtube.com/embed/bSQ2cj3v9LE", category: "CONTENTS", order: 19, role: "현장 멀티캠 오퍼레이터 및 팔로우캠 촬영" },
+    { id: "racer2", title: "폐차레이서 S2", description: "내가 망할수록 재밌지?ㅣ4화", videoUrl: "https://www.youtube.com/embed/_LD1WaS9q90", category: "CONTENTS", order: 20, role: "현장 멀티캠 오퍼레이터 및 팔로우캠 촬영" },
+    { id: "racer3", title: "폐차레이서 S2", description: "결승 앞두고 흥분해버린 아반떼 N 반파레이서", videoUrl: "https://www.youtube.com/embed/OWFUIeKc2Qc", category: "CONTENTS", order: 21, role: "현장 멀티캠 오퍼레이터 및 팔로우캠 촬영" },
+
+    // PUBLIC
+    { id: "jn1", title: "전남개발공사", description: "전남형 만원주택 홍보 영상", videoUrl: "https://www.youtube.com/embed/1PECJQea3os", category: "PUBLIC", order: 22, role: "메인 촬영 및 편집" },
+    { id: "jn2", title: "전남개발공사", description: "전남에 숨겨진 보물을 찾아서", videoUrl: "https://www.youtube.com/embed/yuwbtGRnVyU", category: "PUBLIC", order: 23, role: "메인 촬영 및 편집" },
+    { id: "jn3", title: "전남 Vlog", description: "Vlog#1. 오늘도 출근합니다!", videoUrl: "https://www.youtube.com/embed/66Uj-IQx-ZY", category: "PUBLIC", order: 24, role: "편집 기획" },
+    { id: "jn4", title: "전남개발공사", description: "신입사원의 안전감사실 생활 A to Z", videoUrl: "https://www.youtube.com/embed/j_kYVdWk8pE", category: "PUBLIC", order: 25, role: "편집 기획" },
+ 
+    // MEDICAL / BEAUTY
+    { id: "med1", title: "강남 병원 바이럴", description: "[GANGNAM MEDI SCENE 2] EP.2-1 Kris tries K-Oriental Medicine", videoUrl: "https://www.youtube.com/embed/bN-8kONUR6s", category: "MEDICAL", order: 27, role: "팔로우캠 촬영 및 촬영 진행 총괄 보조" },
+    { id: "med2", title: "강남 병원 바이럴", description: "[GANGNAM MEDI SCENE 2] EP.3 Head Spa ASMR @LEE MOON WON medical clinic", videoUrl: "https://www.youtube.com/embed/qBumQr9VA5Y", category: "MEDICAL", order: 28, role: "팔로우캠 촬영 및 촬영 진행 총괄 보조" },
+
+    // ART / OTHERS
+    { id: "legacy1", title: "Short Film [The Legacy]", description: "영상 모임 활동 프로젝트", videoUrl: "https://www.youtube.com/embed/zS17wYzX4Vs", category: "ART", order: 32, role: "콘텐츠 기획·연출 및 촬영·미술 담당" },
+    { id: "legacy2", title: "Behind the Scene - Short Film [The Legacy]", description: "영상 모임 활동 프로젝트", videoUrl: "https://www.youtube.com/embed/C73P0YB0L50", category: "ART", order: 33, role: "콘텐츠 기획·연출 및 촬영·미술 담당" },
+    { id: "summer1", title: "Short film - [The Summer]", description: "영상 모임 활동 프로젝트", videoUrl: "", category: "ART", order: 34, role: "공동 촬영 및 연출" },
+    { id: "gapyeong1", title: "Short film - [illusion]", description: "로케이션 및 영상 제작 협업", videoUrl: "", category: "ART", order: 36, role: "테크니컬 디렉터" },
+    { id: "jeongeup1", title: "정읍 공모전", description: "다시 만나고 싶은 정읍 ⎮ 관광 홍보 ⎮ 장려상", videoUrl: "https://www.youtube.com/embed/d-aWJMqK9RQ", category: "ART", order: 37, role: "드론 촬영 및 메인 촬영" },
+    { id: "live1", title: "라이브커머스", description: "현장을 실시간으로 밀착 중계하고 방송 사고 없는 완벽한 원스톱 라이브 송출 솔루션을 총괄 제작했습니다. 멀티캠 구도 설계부터 실시간 크로마키 합성, 고품질 오디오 엔지니어링까지 최고 수준의 현장 기술을 지원합니다.", videoUrl: "", category: "COMMERCE", order: 38, role: "콘텐츠 기획·연출 및 촬영·미술 담당" }
+  ],
+  experiences: [
+    {
+      id: "exp1",
+      period: "Main Experience",
+      title: "활동 이력",
+      description: "- 콘텐츠 촬영 및 편집\n- 라이브커머스"
+    },
+    {
+      id: "exp2",
+      period: "Technical Skill",
+      title: "현장 최적화 촬영 역량",
+      description: "시스템 제어 및 현장 운영 관리"
+    },
+    {
+      id: "exp3",
+      period: "Camera",
+      title: "장비 경험",
+      description: "- SONY BURANO\n- SONY FX9\n- SONY FX3\n- SONY A7S3\n- SONY A7C2\n- Ozmo pocket 3"
+    },
+    {
+      id: "exp4",
+      period: "Skill",
+      title: "보유 기술",
+      description: "- Photoshop\n- Illustrator\n- Lightroom\n- Premiere Pro\n- After Effects"
+    }
+  ],
+  btsImages: [
+    {
+      id: "bts1",
+      url: "https://images.unsplash.com/photo-1492724441997-5dc865305da7?q=80&w=2070",
+      caption: "On set filming"
+    }
+  ],
+  categoryTitles: {
+    'SONY': 'SONY',
+    'Flovit': 'Flovit',
+    'BRAND PHOTO': 'PHOTO',
+    'CONTENTS': 'CONTENTS',
+    'PUBLIC': 'PUBLIC',
+    'MEDICAL': 'MEDICAL',
+    'ART': 'ART',
+    'COMMERCE': 'LIVE COMMERCE'
+  },
+  groupCovers: {
+    'Sony | Alpha Universe (Korea)_part.2 a7c2 [제주]': 'https://images.unsplash.com/photo-1516035069371-29a1b244cc32?q=90&w=2000',
+    'Sony | Alpha Universe (Korea)_part.2': 'https://images.unsplash.com/photo-1542038784456-1ea8e935640e?q=90&w=2000',
+    'Flovit': 'https://images.unsplash.com/photo-1550133730-695473e544be?q=90&w=2000'
+  },
+  groupTitles: {
+    'Sony | Alpha Universe (Korea)_part.2 a7c2 [제주]': 'Sony | Alpha Universe (Korea)_part.2 a7c2 | Alpha Universe [JEJU]',
+    'Sony | Alpha Universe (Korea)_part.2': 'Sony | Alpha Universe (Korea)_part.2 a7c2 | Alpha Universe [DAEGWALLYEONG]',
+    'Flovit': 'Flovit Series'
+  },
+  sectionTitles: {
+    works: 'Activity History',
+    experience: 'Experience Journey',
+    contactHeadline: "다음 프레임의 과정을 함께하고 싶습니다."
+  },
+  contactStyles: {
+    badgeText: "Direct Contact",
+    badgeFontSize: "text-xs",
+    badgeFontWeight: "font-bold",
+    badgeFontStyle: "not-italic",
+    badgeColor: "text-violet-500",
+    badgeTracking: "tracking-[0.3em]",
+    badgeAlign: "text-center",
+    headlineText: "다음 프레임의 과정을 함께하고 싶습니다.",
+    headlineFontSize: "text-5xl md:text-7xl",
+    headlineFontWeight: "font-black",
+    headlineFontStyle: "not-italic",
+    headlineColor: "text-white",
+    headlineTracking: "tracking-tighter",
+    emailLabelText: "EMAIL",
+    emailLabelFontSize: "text-xs",
+    emailLabelFontWeight: "font-bold",
+    emailLabelFontStyle: "not-italic",
+    emailLabelColor: "text-violet-500",
+    emailValueFontSize: "text-xl md:text-2xl",
+    emailValueFontWeight: "font-bold",
+    emailValueFontStyle: "not-italic",
+    emailValueColor: "text-white",
+    phoneLabelText: "PHONE",
+    phoneLabelFontSize: "text-xs",
+    phoneLabelFontWeight: "font-bold",
+    phoneLabelFontStyle: "not-italic",
+    phoneLabelColor: "text-violet-500",
+    phoneValueFontSize: "text-xl md:text-2xl",
+    phoneValueFontWeight: "font-bold",
+    phoneValueFontStyle: "not-italic",
+    phoneValueColor: "text-white",
+    buttonText: "SEND EMAIL IMMEDIATELY",
+    buttonFontSize: "text-sm",
+    buttonFontWeight: "font-black",
+    buttonFontStyle: "not-italic",
+    buttonColor: "bg-violet-600 hover:bg-violet-700",
+    mottoText: "다양한 환경에서도 안정적인 촬영 및 편집과 빠른 현장 대응을 통해 팀의 제작 완성도를 높이는 육각형의 일원으로 성장하는 것이 목표입니다.",
+    mottoFontSize: "text-base md:text-lg",
+    mottoFontWeight: "font-medium",
+    mottoFontStyle: "not-italic",
+    mottoFontFamily: "font-sans",
+    mottoColor: "text-zinc-400",
+    mottoTracking: "tracking-normal"
+  },
+  textStyles: {
+    heroTagline: {
+      text: "Visual Storyteller",
+      fontSize: "text-xs md:text-sm",
+      tracking: "tracking-[0.3em]",
+      align: "text-left",
+      fontWeight: "font-bold",
+      fontStyle: "not-italic",
+      color: "text-violet-500",
+      wordBreak: "break-keep",
+      whiteSpace: "whitespace-pre-line"
+    },
+    heroHeadline: {
+      text: "예측 불허한 현장의 \n타임라인을 즐기는 사람",
+      fontSize: "text-5xl md:text-8xl",
+      tracking: "tracking-tighter",
+      align: "text-left",
+      fontWeight: "font-bold",
+      fontStyle: "not-italic",
+      color: "text-white",
+      wordBreak: "break-keep",
+      whiteSpace: "whitespace-pre-line"
+    },
+    heroParagraph: {
+      text: "유연하고 융통성 있는 태도로 팀의 시너지를 극대화합니다",
+      fontSize: "text-lg md:text-2xl",
+      tracking: "tracking-normal",
+      align: "text-left",
+      fontWeight: "font-medium",
+      fontStyle: "not-italic",
+      color: "text-slate-400",
+      wordBreak: "break-keep",
+      whiteSpace: "whitespace-pre-line"
+    },
+    heroBtnWorks: {
+      text: "View Works",
+      fontSize: "text-sm md:text-base",
+      tracking: "tracking-[0.2em]",
+      align: "text-center",
+      fontWeight: "font-black",
+      fontStyle: "not-italic",
+      color: "text-white"
+    },
+    heroBtnMore: {
+      text: "Discover More",
+      fontSize: "text-sm md:text-base",
+      tracking: "tracking-[0.2em]",
+      align: "text-center",
+      fontWeight: "font-black",
+      fontStyle: "not-italic",
+      color: "text-white/80"
+    },
+    aboutName: {
+      text: "전승문",
+      fontSize: "text-6xl md:text-7xl",
+      tracking: "tracking-Normal",
+      align: "text-left",
+      fontWeight: "font-black",
+      fontStyle: "not-italic",
+      color: "text-white"
+    },
+    aboutRole: {
+      text: "JEON SEUNG MOON",
+      fontSize: "text-sm md:text-base",
+      tracking: "tracking-[0.5em]",
+      align: "text-left",
+      fontWeight: "font-black",
+      fontStyle: "not-italic",
+      color: "text-violet-500"
+    },
+    aboutVisionHeader: {
+      text: "Vision",
+      fontSize: "text-xs",
+      tracking: "tracking-[0.3em]",
+      align: "text-left",
+      fontWeight: "font-black",
+      fontStyle: "not-italic",
+      color: "text-violet-500"
+    },
+    aboutHeadline: {
+      text: "프레임이 완성되어 가는 과정을 즐기는 사람",
+      fontSize: "text-3xl md:text-5xl",
+      tracking: "tracking-tighter",
+      align: "text-left",
+      fontWeight: "font-black",
+      fontStyle: "not-italic",
+      color: "text-white"
+    },
+    aboutDescription: {
+      text: "다양한 브랜드 및 콘텐츠 촬영 경험을 바탕으로 사고유연한 행동력으로 안정적인 촬영 및 편집과 빠른 현장 대응을 통해 팀의 제작 완성도를 높이는 육각형의 일원으로 성장하는 것이 목표입니다. 다양한 브랜드 및 콘텐츠 촬영 경험을 바탕으로 사고유연한 행동으로 업무를 수행해왔습니다.\n\n영상 업무를 위해 필요한 능력이라면 끊임없는 관찰과 배움으로 성장을 욕심내는 전승문입니다.",
+      fontSize: "text-lg md:text-xl",
+      tracking: "tracking-normal",
+      align: "text-left",
+      fontWeight: "font-bold",
+      fontStyle: "not-italic",
+      color: "text-zinc-400"
+    },
+    aboutGoalHeader: {
+      text: "Core Goal",
+      fontSize: "text-xs",
+      tracking: "tracking-[0.3em]",
+      align: "text-left",
+      fontWeight: "font-black",
+      fontStyle: "not-italic",
+      color: "text-violet-500"
+    },
+    aboutGoal: {
+      text: "다양한 환경에서도 안정적인 촬영 및 편집과 빠른 현장 대응을 통해 팀의 제작 완성도를 높이는 육각형의 일원으로 성장하는 것이 목표입니다.",
+      fontSize: "text-xl",
+      tracking: "tracking-normal",
+      align: "text-left",
+      fontWeight: "font-bold",
+      fontStyle: "italic",
+      color: "text-zinc-300"
+    },
+    experienceHeader: {
+      text: "Experience Journey",
+      fontSize: "text-xs",
+      tracking: "tracking-[0.3em]",
+      align: "text-left",
+      fontWeight: "font-black",
+      fontStyle: "not-italic",
+      color: "text-violet-500"
+    },
+    worksTagline: {
+      text: "Showcase",
+      fontSize: "text-xs",
+      tracking: "tracking-[0.3em]",
+      align: "text-left",
+      fontWeight: "font-bold",
+      fontStyle: "not-italic",
+      color: "text-violet-500"
+    },
+    worksHeader: {
+      text: "Activity History",
+      fontSize: "text-4xl md:text-6xl",
+      tracking: "tracking-tighter",
+      align: "text-left",
+      fontWeight: "font-bold",
+      fontStyle: "not-italic",
+      color: "text-white"
+    },
+    footerCopyright: {
+      text: "© JEON SEUNG MOON",
+      fontSize: "text-[10px]",
+      tracking: "tracking-[0.6em]",
+      align: "text-center",
+      fontWeight: "font-medium",
+      fontStyle: "not-italic",
+      color: "text-slate-700",
+      wordBreak: "break-keep",
+      whiteSpace: "whitespace-normal"
+    },
+    footerPortfolioText: {
+      text: "PORTFOLIO",
+      fontSize: "text-[10px]",
+      tracking: "tracking-[0.6em]",
+      align: "text-center",
+      fontWeight: "font-medium",
+      fontStyle: "not-italic",
+      color: "text-slate-700",
+      wordBreak: "break-keep",
+      whiteSpace: "whitespace-normal"
+    }
+  }
+};
 
 // Global Application State
 let db = null;
@@ -1187,14 +1603,13 @@ function openCollectionModal(groupName, itemsList) {
   };
 }
 
-// C. Photo Slideshow Gallery Modal
+// C. Photo Slideshow Gallery Modal (Refactored to Vertical Scroll Layout)
 function openPhotoGalleryModal(item) {
   const modal = $('#photo-gallery-modal');
   if (!modal) return;
 
-  const imgContainer = $('#photo-gallery-slider');
-  const thumbStrip = $('#photo-gallery-thumbnails');
-  if (!imgContainer || !thumbStrip) return;
+  const contentContainer = $('#photo-gallery-modal-content');
+  if (!contentContainer) return;
 
   // Real-time recovery from baseline to avoid any image loss or corruption
   const defaultItem = INITIAL_DATA.items.find(d => {
@@ -1252,57 +1667,66 @@ function openPhotoGalleryModal(item) {
     imgList = [item.thumbnailUrl || 'https://images.unsplash.com/photo-1516035069371-29a1b244cc32?q=80&w=1200'];
   }
 
-  let activeIndex = 0;
+  // Render popup inner structure with scrollable masonry vertical image stack
+  contentContainer.innerHTML = `
+    <!-- Top Details Section -->
+    <div class="space-y-4">
+       <span class="text-violet-500 text-[10px] font-black tracking-[0.3em] uppercase block">BRAND PHOTO GALLERY</span>
+       <h3 id="photo-gallery-title" class="text-3xl md:text-5xl font-black text-white tracking-tight leading-none">${item.title}</h3>
+       
+       <div class="flex items-center gap-3">
+          <div class="w-6 h-6 rounded-lg bg-violet-600/10 border border-violet-500/20 flex items-center justify-center text-violet-400">
+             <i data-lucide="users" class="w-3.5 h-3.5"></i>
+          </div>
+          <span id="photo-gallery-role" class="text-zinc-300 text-xs font-semibold"></span>
+       </div>
+       
+       <p id="photo-gallery-desc" class="text-zinc-400 text-sm md:text-base leading-relaxed whitespace-pre-wrap font-medium border-l-2 border-violet-500/30 pl-4"></p>
+    </div>
 
-  function renderSlide(idx) {
-    imgContainer.innerHTML = `
-      <img src="${imgList[idx]}" class="max-w-full max-h-[60vh] md:max-h-[70vh] object-contain rounded-2xl mx-auto shadow-2xl border border-white/5 transition-opacity duration-300 opacity-0" id="photo-gallery-active-image" referrerpolicy="no-referrer">
-    `;
-    setTimeout(() => {
-      const activeImg = $('#photo-gallery-active-image');
-      if (activeImg) activeImg.classList.remove('opacity-0');
-    }, 50);
+    <!-- Admin Tools (if logged in) -->
+    <div id="photo-gallery-admin-area" class="${isAdmin ? 'border-t border-white/5 pt-6 space-y-4 block' : 'hidden'}">
+       ${isAdmin ? `
+          <span class="text-[10px] text-zinc-500 font-bold block uppercase tracking-wider">CMS Controls</span>
+          <div class="flex flex-wrap gap-3">
+            <label class="bg-violet-600 hover:bg-violet-500 text-white rounded-xl font-bold transition-all shadow-md cursor-pointer flex items-center justify-center gap-1.5 text-[10px] h-10 px-6 border border-violet-500/30">
+              <i data-lucide="plus" class="w-3.5 h-3.5"></i> 새 이미지 추가하기
+              <input type="file" accept="image/*" class="hidden" id="add-gallery-photo">
+            </label>
+          </div>
+       ` : ''}
+    </div>
 
-    // Update active thumb indicator style
-    const thumbs = thumbStrip.querySelectorAll('button');
-    thumbs.forEach((t, i) => {
-      if (i === idx) {
-        t.className = "w-14 h-14 rounded-lg overflow-hidden border-2 border-violet-500 scale-105 transition-all flex-shrink-0 cursor-pointer";
-        t.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
-      } else {
-        t.className = "w-14 h-14 rounded-lg overflow-hidden border border-white/10 opacity-40 hover:opacity-100 transition-all flex-shrink-0 cursor-pointer";
-      }
-    });
-  }
+    <!-- Vertically Stacked High Quality Images Grid -->
+    <div class="columns-1 md:columns-2 gap-8 space-y-8 mt-12" id="photo-gallery-vertical-images">
+       ${imgList.map((src, idx) => `
+          <div class="relative rounded-2xl overflow-hidden group shadow-2xl border border-white/5 break-inside-avoid">
+             <img src="${src}" class="w-full h-auto block group-hover:scale-[1.02] transition-transform duration-700" alt="Gallery item ${idx}" referrerpolicy="no-referrer">
+             <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end justify-between p-4">
+                <span class="text-white/40 text-[9px] font-mono tracking-wider">Image ${idx + 1} of ${imgList.length}</span>
+                ${isAdmin ? `
+                   <button class="delete-img-btn p-2 rounded-lg bg-red-600 hover:bg-red-500 text-white cursor-pointer transition-all active:scale-95 text-[10px] font-black flex items-center gap-1" data-index="${idx}">
+                      <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                      <span>삭제</span>
+                   </button>
+                ` : ''}
+             </div>
+          </div>
+       `).join('')}
+    </div>
 
-  // Build Thumbnail strip buttons
-  thumbStrip.innerHTML = '';
-  imgList.forEach((src, idx) => {
-    const btn = document.createElement('button');
-    btn.className = "w-14 h-14 rounded-lg overflow-hidden border border-white/10 opacity-40 hover:opacity-100 transition-all flex-shrink-0 cursor-pointer";
-    btn.innerHTML = `<img src="${src}" class="w-full h-full object-cover" referrerpolicy="no-referrer">`;
-    btn.onclick = () => {
-      activeIndex = idx;
-      renderSlide(activeIndex);
-    };
-    thumbStrip.appendChild(btn);
-  });
-
-  // Attach nav triggers
-  $('#photo-gallery-prev').onclick = () => {
-    activeIndex = (activeIndex - 1 + imgList.length) % imgList.length;
-    renderSlide(activeIndex);
-  };
-  $('#photo-gallery-next').onclick = () => {
-    activeIndex = (activeIndex + 1) % imgList.length;
-    renderSlide(activeIndex);
-  };
+    <!-- Footer Close button -->
+    <div class="pt-8 text-center border-t border-white/5">
+       <button class="close-modal-btn liquid-glass px-12 py-5 rounded-2xl text-white font-extrabold tracking-widest text-xs border border-white/10 hover:bg-white/10 transition-all cursor-pointer active:scale-95">
+          CLOSE GALLERY
+       </button>
+    </div>
+  `;
 
   // Bind right text metadata inside modal with precision style bindings
   const titleEl = $('#photo-gallery-title');
   const roleEl = $('#photo-gallery-role');
   const descEl = $('#photo-gallery-desc');
-  const adminArea = $('#photo-gallery-admin-area');
 
   titleEl.setAttribute('data-field', `item-title-${item.id}`);
   roleEl.setAttribute('data-field', `item-role-${item.id}`);
@@ -1312,24 +1736,9 @@ function openPhotoGalleryModal(item) {
   bindTextField(`item-role-${item.id}`, item.role || '현장 운영 및 촬영 진행 보조');
   bindTextField(`item-desc-${item.id}`, item.description || '');
 
-  // Render Admin Image uploader action
+  // Add uploader event if admin
   if (isAdmin) {
-    adminArea.className = "border-t border-white/5 pt-6 space-y-4 block";
-    adminArea.innerHTML = `
-      <span class="text-[10px] text-zinc-500 font-bold block uppercase tracking-wider">CMS Controls</span>
-      <div class="grid grid-cols-2 gap-2">
-        <label class="bg-violet-600 hover:bg-violet-500 text-white rounded-xl font-bold transition-all shadow-md cursor-pointer flex items-center justify-center gap-1.5 text-[10px] h-10 border border-violet-500/30">
-          <i data-lucide="plus" class="w-3.5 h-3.5"></i> 이미지 추가
-          <input type="file" accept="image/*" class="hidden" id="add-gallery-photo">
-        </label>
-        <button id="delete-gallery-photo-btn" class="bg-red-950/40 hover:bg-red-600 hover:text-white text-red-400 rounded-xl font-bold transition-all border border-red-500/10 hover:border-red-500/30 text-[10px] h-10 cursor-pointer flex items-center justify-center gap-1.5">
-          <i data-lucide="trash-2" class="w-3.5 h-3.5"></i> 현재 이미지 삭제
-        </button>
-      </div>
-    `;
-
-    // Attach Add image
-    const fileInput = adminArea.querySelector('#add-gallery-photo');
+    const fileInput = contentContainer.querySelector('#add-gallery-photo');
     if (fileInput) {
       fileInput.onchange = async (e) => {
         const file = e.target.files?.[0];
@@ -1344,20 +1753,22 @@ function openPhotoGalleryModal(item) {
       };
     }
 
-    // Attach Delete image
-    const deleteBtn = adminArea.querySelector('#delete-gallery-photo-btn');
-    if (deleteBtn) {
-      deleteBtn.onclick = async () => {
+    // Add individual trash delete triggers for every single image
+    const deleteImgButtons = contentContainer.querySelectorAll('.delete-img-btn');
+    deleteImgButtons.forEach(btn => {
+      btn.onclick = async (e) => {
+        e.stopPropagation();
+        const idx = parseInt(btn.getAttribute('data-index'));
         if (imgList.length <= 1) {
           alert("갤러리에 최소 한 장의 이미지는 존재해야 합니다.");
           return;
         }
-        if (confirm("정말 현재 활성화된 이미지를 이 작품의 갤러리에서 영구히 삭제하시겠습니까?")) {
-          const currentSrc = imgList[activeIndex];
+        if (confirm("정말 이 이미지를 갤러리에서 영구히 삭제하시겠습니까?")) {
+          const srcToDelete = imgList[idx];
           if (item.images) {
-            item.images = item.images.filter(img => img !== currentSrc);
+            item.images = item.images.filter(img => img !== srcToDelete);
           }
-          if (item.thumbnailUrl === currentSrc) {
+          if (item.thumbnailUrl === srcToDelete) {
             item.thumbnailUrl = item.images?.[0] || '';
           }
           await savePortfolioData();
@@ -1365,13 +1776,17 @@ function openPhotoGalleryModal(item) {
           renderWorks();
         }
       };
-    }
-  } else {
-    adminArea.className = "hidden";
-    adminArea.innerHTML = '';
+    });
   }
 
-  renderSlide(activeIndex);
+  // Handle Close modal actions
+  const closeBtn = contentContainer.querySelector('.close-modal-btn');
+  if (closeBtn) {
+    closeBtn.onclick = () => {
+      closeModal(modal);
+    };
+  }
+
   showModal(modal);
   lucide.createIcons();
 
@@ -1535,14 +1950,17 @@ function openItemFormModal(itemToEdit = null) {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(portfolioData));
     closeModal(modal);
     render();
+    alert("정보 저장이 완료되었습니다.");
 
     // Trigger Firestore update asynchronously in the background
     savePortfolioData();
   };
 
-  modal.querySelector('.close-modal').onclick = () => {
-    closeModal(modal);
-  };
+  modal.querySelectorAll('.close-modal').forEach(btn => {
+    btn.onclick = () => {
+      closeModal(modal);
+    };
+  });
 }
 
 // F. Admin CMS Floating controller dashboard
@@ -1561,25 +1979,95 @@ function toggleAdminDashboard() {
     panel.classList.add('hidden');
   }
 }
+window.toggleAdminDashboard = toggleAdminDashboard;
 
 // G. Compile and Download Static Deployable index.html file with baked data and automatically hidden administrative features
 async function exportStaticHTML() {
   try {
-    const response = await fetch('./index.html');
-    if (!response.ok) throw new Error("Could not load index.html source template file");
-    let htmlText = await response.text();
+    // 0. Fetch index.html template and raw resources for embedding
+    const [htmlResponse, scriptResponse, styleResponse] = await Promise.all([
+      fetch('./index.html'),
+      fetch('./script.js'),
+      fetch('./style.css')
+    ]);
+    if (!htmlResponse.ok) throw new Error("Could not load index.html source template file");
+    if (!scriptResponse.ok) throw new Error("Could not load script.js for embedding");
+    if (!styleResponse.ok) throw new Error("Could not load style.css for embedding");
 
-    // Stringify current customized database data styles
+    const htmlText = await htmlResponse.text();
+    const scriptText = await scriptResponse.text();
+    const styleText = await styleResponse.text();
+
+    // Parse the index.html using DOMParser to physically write values and strip admin tags
+    const parser = new DOMParser();
+    const doc = parser.parseFromString(htmlText, 'text/html');
+
+    // 1. Physically Bake all edited text values and styles directly into their elements
+    doc.querySelectorAll('[data-field]').forEach(el => {
+      const key = el.getAttribute('data-field');
+      if (portfolioData.textStyles && portfolioData.textStyles[key]) {
+        const styleObj = portfolioData.textStyles[key];
+        let text = styleObj.text || '';
+        
+        // Globally replace any occurrences of 'New Video' or 'NEW VIDEO' with 'Utre' as requested
+        text = text.replace(/new video/gi, 'Utre');
+        
+        el.textContent = text;
+        
+        // Add classes matching style parameters statically so the layout is perfectly preserved without JS
+        if (styleObj.fontSize) el.className = el.className.replace(/text-[a-z0-9]+/g, '') + ' ' + styleObj.fontSize;
+        if (styleObj.tracking) el.className = el.className.replace(/tracking-[a-z0-9\[\]\-]+/g, '') + ' ' + styleObj.tracking;
+        if (styleObj.align) el.className = el.className.replace(/text-(left|center|right|justify)/g, '') + ' ' + styleObj.align;
+        if (styleObj.fontWeight) el.className = el.className.replace(/font-(normal|medium|semibold|bold|extrabold|black)/g, '') + ' ' + styleObj.fontWeight;
+        if (styleObj.fontStyle) el.className = el.className.replace(/(not-)?italic/g, '') + ' ' + styleObj.fontStyle;
+        if (styleObj.color) el.className = el.className.replace(/text-[a-z0-9\-]+\/[0-9]+/g, '').replace(/text-[a-z0-9\-]+/g, '') + ' ' + styleObj.color;
+      }
+    });
+
+    // 2. Security & Interviewer Presentation Mode: Physically remove administrative items from the DOM
+    const adminIdsToRemove = [
+      '#admin-top-bar',
+      '#admin-floating-dashboard',
+      '#open-login-btn',
+      '#add-item-action-btn',
+      '#add-exp-action-btn',
+      '#photo-gallery-admin-area'
+    ];
+    adminIdsToRemove.forEach(selector => {
+      const el = doc.querySelector(selector);
+      if (el) el.remove();
+    });
+
+    // Also remove all edit pencil/pencil buttons and uploader inputs
+    doc.querySelectorAll('.field-edit-btn, .edit-category-title-btn, .edit-item-btn, .delete-item-btn, .edit-exp-btn, .delete-exp-btn, .cover-upload-input, .thumb-upload-input, label[class*="cover-upload-input"], label[class*="thumb-upload-input"]').forEach(el => {
+      el.remove();
+    });
+
+    // 3. Replace script and stylesheet references with fully inlined self-contained tags for 100% offline standalone execution
+    const oldScript = doc.querySelector('script[src="./script.js"]');
+    if (oldScript) {
+      const inlineScript = doc.createElement('script');
+      // Do not set type = 'module' to allow local double-click file:// execution without CORS blocks
+      inlineScript.textContent = scriptText;
+      oldScript.parentNode.replaceChild(inlineScript, oldScript);
+    }
+
+    const oldStyleLink = doc.querySelector('link[href="./style.css"]');
+    if (oldStyleLink) {
+      const inlineStyle = doc.createElement('style');
+      inlineStyle.textContent = styleText;
+      oldStyleLink.parentNode.replaceChild(inlineStyle, oldStyleLink);
+    }
+
+    // 4. Inject baked data payload and styling to enforce absolute security & layout integrity
     const dataStr = JSON.stringify(portfolioData);
-
-    // Build absolute security rules and styling code embedding values statically
     const injection = `
     <script>
       // Baked-in customized data payload for pure static standalone Netlify hosting
       window.PORTFOLIO_EXPORTED_DATA = ${dataStr};
     </script>
     <style>
-      /* Security & Interviewer Presentation Mode - Hiding all administrative tools, login bars and edit pencils */
+      /* Enforce security and interviewer presentation mode */
       #admin-top-bar, 
       #admin-floating-dashboard, 
       #open-login-btn, 
@@ -1591,24 +2079,32 @@ async function exportStaticHTML() {
       .delete-item-btn,
       .edit-exp-btn,
       .delete-exp-btn,
-      #photo-gallery-admin-area,
-      label[class*="cover-upload-input"],
-      label[class*="thumb-upload-input"],
-      .cover-upload-input,
-      .thumb-upload-input {
+      #photo-gallery-admin-area {
         display: none !important;
         opacity: 0 !important;
         pointer-events: none !important;
         visibility: hidden !important;
+        height: 0 !important;
+        width: 0 !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        border: none !important;
       }
     </style>
     `;
 
-    // Inject before </head>
-    htmlText = htmlText.replace('</head>', `${injection}\n</head>`);
+    // Append injection right inside the head element
+    const container = doc.createElement('div');
+    container.innerHTML = injection.trim();
+    Array.from(container.childNodes).forEach(node => {
+      doc.head.appendChild(node);
+    });
+
+    // Serialize back to HTML string
+    const finalHtml = '<!DOCTYPE html>\n' + doc.documentElement.outerHTML;
 
     // Create a Blob file download
-    const blob = new Blob([htmlText], { type: 'text/html;charset=utf-8;' });
+    const blob = new Blob([finalHtml], { type: 'text/html;charset=utf-8;' });
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = url;
@@ -1618,7 +2114,7 @@ async function exportStaticHTML() {
     document.body.removeChild(link);
     URL.revokeObjectURL(url);
     
-    alert("최종 배포용 index.html 파일이 성공적으로 생성되어 다운로드되었습니다!\n\n다운로드된 이 단일 폴더 파일을 그대로 Netlify에 드래그앤드롭하여 업로드하시면, 별도의 서버/데이터베이스 연결 없이도 본인이 디자인한 텍스트·자간·행간·폰트크기 그대로 타인(면접관, 모바일 등)에게 완벽하게 보여집니다!");
+    alert("최종 배포용 index.html 파일이 성공적으로 생성되어 다운로드되었습니다!\n\n다운로드된 이 단일 파일은 자바스크립트(script.js)와 스타일시트(style.css) 및 현재까지의 모든 편집 데이터가 완벽하게 내장된 '100% 자가완비형(Self-Contained) 단일 HTML 파일'입니다.\n\n이 단일 파일을 그대로 Netlify에 드래그앤드롭하여 업로드하거나 더블클릭하여 여시면, 별도의 서버/데이터베이스 연결 없이도 본인이 디자인한 텍스트·자간·행간·폰트크기 및 전체 포트폴리오 섹션이 타인(면접관, 모바일 등)에게 오차율 0%로 완벽하게 보여집니다!");
   } catch (err) {
     console.error("HTML Static Compilation Export failed:", err);
     alert("배포용 HTML 파일 생성 실패: " + err.message);

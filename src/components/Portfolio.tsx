@@ -564,8 +564,9 @@ export default function Portfolio({
           <div className="absolute inset-0 z-0">
             <div className="absolute inset-0 bg-[#050507]" />
             <img 
-              src={getProcessedImageUrl(data.heroImage) || "https://i.ibb.co/Rp91bRLL/image.png"} 
-              className="w-full h-full object-cover opacity-100 shadow-2xl transition-all duration-1000"
+              src={getProcessedImageUrl(data.heroImage) || "https://i.ibb.co/GjJy90q/image.png"} 
+              style={{ width: "100%", height: "100vh", objectFit: "cover" }}
+              className="opacity-100 shadow-2xl transition-all duration-1000"
               alt="Hero Cinematic"
               referrerPolicy="no-referrer"
             />
@@ -575,7 +576,7 @@ export default function Portfolio({
                   type="button"
                   onClick={() => {
                     if (onUpdate) {
-                      onUpdate({ ...data, heroImage: "https://i.ibb.co/Rp91bRLL/image.png" });
+                      onUpdate({ ...data, heroImage: "https://i.ibb.co/GjJy90q/image.png" });
                     }
                   }}
                   className="px-3 py-2.5 rounded-xl bg-zinc-850/80 hover:bg-zinc-800 text-white transition-all shadow-xl border border-white/10 active:scale-95 text-[10px] font-bold tracking-wider backdrop-blur-md"

@@ -17,78 +17,8 @@
     <!-- Lucide Icons CDN -->
     <script src="https://unpkg.com/lucide@latest"></script>
 
-    <style>
-      /* Global Custom Styles & Overrides */
-      html {
-        scroll-behavior: smooth;
-        background-color: #08070b;
-      }
-      body {
-        font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
-      }
-      .font-space {
-        font-family: 'Space Grotesk', sans-serif;
-      }
-      .font-mono {
-        font-family: 'JetBrains Mono', monospace;
-      }
-      
-      /* Liquid Glass Effects */
-      .liquid-glass {
-        backdrop-filter: blur(32px) saturate(180%);
-        -webkit-backdrop-filter: blur(32px) saturate(180%);
-        background-color: rgba(255, 255, 255, 0.03);
-        border: 1px solid rgba(255, 255, 255, 0.08);
-        box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.4);
-      }
-      .liquid-glass-modal {
-        backdrop-filter: blur(40px) saturate(200%);
-        -webkit-backdrop-filter: blur(40px) saturate(200%);
-        background-color: rgba(8, 7, 11, 0.85);
-        border: 1px solid rgba(255, 255, 255, 0.05);
-      }
-
-      /* Animated Glowing Background Mesh */
-      @keyframes float-light-1 {
-        0%, 100% { transform: translate(0, 0) scale(1); }
-        50% { transform: translate(60px, 40px) scale(1.25); }
-      }
-      @keyframes float-light-2 {
-        0%, 100% { transform: translate(0, 0) scale(1); }
-        50% { transform: translate(-50px, -30px) scale(1.3); }
-      }
-      .glow-light-1 {
-        animation: float-light-1 20s infinite ease-in-out;
-      }
-      .glow-light-2 {
-        animation: float-light-2 25s infinite ease-in-out;
-      }
-
-      /* Scrollbar stylings */
-      ::-webkit-scrollbar {
-        width: 8px;
-        height: 8px;
-      }
-      ::-webkit-scrollbar-track {
-        background: #08070b;
-      }
-      ::-webkit-scrollbar-thumb {
-        background: rgba(139, 92, 246, 0.2);
-        border-radius: 99px;
-      }
-      ::-webkit-scrollbar-thumb:hover {
-        background: rgba(139, 92, 246, 0.5);
-      }
-
-      /* Fix list indentation on Experience/Tech timelines */
-      #experiences-container p {
-        text-align: left !important;
-        text-indent: 0 !important;
-        margin-left: 0 !important;
-        padding-left: 0 !important;
-        white-space: pre-wrap !important;
-      }
-    </style>
+    <!-- Custom Stylesheet -->
+    <link rel="stylesheet" href="./style.css">
   </head>
   <body class="text-slate-200 antialiased overflow-x-hidden relative min-h-screen">
 
@@ -145,7 +75,7 @@
     <section class="relative min-h-screen flex flex-col pt-32 pb-20 px-6 md:px-[10%] overflow-hidden z-10">
       <div class="absolute inset-0 z-0">
         <div class="absolute inset-0 bg-[#050507]"></div>
-        <img id="hero-bg-img" class="w-full h-full object-cover opacity-40 shadow-2xl transition-all duration-1000" src="" alt="Hero Cinematic" referrerpolicy="no-referrer">
+        <img id="hero-bg-img" class="w-full h-full opacity-40 shadow-2xl transition-all duration-1000" style="width: 100%; height: 100vh; object-fit: cover;" src="https://i.ibb.co/GjJy90q/image.png" alt="Hero Cinematic" referrerpolicy="no-referrer">
         <!-- Cinematic Liquid Overlays -->
         <div class="absolute inset-0 bg-gradient-to-r from-[#050507] via-violet-950/20 to-transparent md:block hidden"></div>
         <div class="absolute inset-0 bg-gradient-to-t from-[#050507] via-transparent to-transparent"></div>
@@ -285,8 +215,8 @@
            <h3 data-field="contactHeadline" class="text-3xl md:text-6xl font-black text-white leading-tight tracking-tighter whitespace-pre-line">다음 프레임의 과정을 함께하고 싶습니다.</h3>
          </div>
 
-         <!-- Contact glass card -->
-         <div class="liquid-glass border-white/10 p-8 md:p-12 rounded-[2.5rem] grid grid-cols-1 md:grid-cols-2 gap-8 max-w-2xl mx-auto items-center">
+         <!-- Contact grid -->
+         <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-2xl mx-auto items-center">
             <a href="mailto:hollegate@naver.com" class="group flex flex-col items-center gap-4 p-6 rounded-2xl hover:bg-white/5 transition-all">
                <div class="w-12 h-12 rounded-xl bg-violet-600/10 border border-violet-500/20 flex items-center justify-center text-violet-400 group-hover:bg-violet-600 group-hover:text-white transition-all">
                   <i data-lucide="mail" class="w-5 h-5"></i>
@@ -353,46 +283,8 @@
        <button class="close-modal absolute top-6 right-6 text-zinc-500 hover:text-white transition-colors cursor-pointer z-50 p-2">
          <i data-lucide="x" class="w-6 h-6"></i>
        </button>
-       <div class="w-full max-w-5xl liquid-glass-modal rounded-[2.5rem] p-6 md:p-8 space-y-6 z-10 flex flex-col md:flex-row gap-8 items-stretch max-h-[90vh] overflow-y-auto">
-          <!-- Left: Image Slider -->
-          <div class="flex-1 flex flex-col justify-between relative bg-black/50 rounded-2xl overflow-hidden border border-white/5 p-4 min-h-[350px] md:min-h-[500px]">
-             <!-- Main Display Image -->
-             <div id="photo-gallery-slider" class="flex-1 flex items-center justify-center overflow-hidden rounded-xl">
-                <img id="photo-gallery-main-img" class="max-w-full max-h-[400px] md:max-h-[450px] object-contain" src="" alt="Main Gallery Display" referrerpolicy="no-referrer">
-             </div>
-             
-             <!-- Navigation arrows -->
-             <button id="photo-gallery-prev" class="absolute left-4 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/50 border border-white/10 text-white flex items-center justify-center hover:bg-violet-600 hover:border-violet-500/40 cursor-pointer transition-all">
-                <i data-lucide="chevron-left" class="w-5 h-5"></i>
-             </button>
-             <button id="photo-gallery-next" class="absolute right-4 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/50 border border-white/10 text-white flex items-center justify-center hover:bg-violet-600 hover:border-violet-500/40 cursor-pointer transition-all">
-                <i data-lucide="chevron-right" class="w-5 h-5"></i>
-             </button>
-
-             <!-- Thumbnails strip -->
-             <div id="photo-gallery-thumbnails" class="flex gap-2.5 overflow-x-auto py-3 justify-center border-t border-white/5 mt-4">
-                <!-- thumbnails buttons dynamically appended -->
-             </div>
-          </div>
-
-          <!-- Right: Metadata & Admin actions -->
-          <div class="w-full md:w-80 flex flex-col justify-between space-y-6">
-             <div class="space-y-4">
-                <h5 id="photo-gallery-title" class="text-xl md:text-3xl font-black text-white leading-tight">Brand Photo</h5>
-                <div class="flex items-center gap-3">
-                   <div class="w-6 h-6 rounded-lg bg-violet-600/10 border border-violet-500/20 flex items-center justify-center text-violet-400">
-                      <i data-lucide="users" class="w-3 h-3"></i>
-                   </div>
-                   <span id="photo-gallery-role" class="text-zinc-300 text-xs font-semibold">Role & Task</span>
-                </div>
-                <p id="photo-gallery-desc" class="text-zinc-500 text-xs leading-relaxed whitespace-pre-wrap font-medium">Description text details...</p>
-             </div>
-
-             <!-- Photo Gallery Administrator controls (Hidden by default) -->
-             <div id="photo-gallery-admin-area" class="hidden">
-                <!-- Add or Delete gallery image actions -->
-             </div>
-          </div>
+       <div id="photo-gallery-modal-content" class="w-full max-w-5xl liquid-glass-modal rounded-[2.5rem] p-8 md:p-12 space-y-8 z-10 max-h-[90vh] overflow-y-auto">
+          <!-- Dynamically loaded inside script.js -->
        </div>
     </div>
 
